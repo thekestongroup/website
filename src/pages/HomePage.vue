@@ -11,13 +11,13 @@ const products = [
 
 <template>
   <h1 class="text-4xl font-bold">The Keston Group</h1>
-  <p class="mt-3 max-w-prose text-lg text-black/75">Software for organisations.</p>
+  <p class="mt-3 max-w-prose text-lg text-ink/75">Software for organisations.</p>
 
   <h2 class="mt-10 text-2xl font-bold">Our products</h2>
   <ul class="mt-4 grid gap-4 sm:grid-cols-3">
     <li v-for="p in products" :key="p.name">
       <Card :title="p.name" :heading-level="3" class="h-full">
-        <p class="text-sm text-black/75">{{ p.text }}</p>
+        <p class="text-sm text-ink/75">{{ p.text }}</p>
         <template #footer>
           <Link :href="p.href" :new-tab="p.external">{{ p.external ? 'Open' : 'Find out more' }}</Link>
         </template>
