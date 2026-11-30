@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Link } from '@thekestongroup/ui'
 import Prose from '../components/Prose.vue'
 </script>
 
@@ -6,7 +7,7 @@ import Prose from '../components/Prose.vue'
   <Prose>
     <h1>Privacy Policy</h1>
     <p>Last updated 24 November 2026.</p>
-    <p>This policy explains what personal information The Keston Group (“Keston”, “we”) collects when you use our apps and websites, why, and your rights. If you have a question, email <a href="mailto:support@thekestongroup.com">support@thekestongroup.com</a>.</p>
+    <p>This policy explains what personal information The Keston Group (“Keston”, “we”) collects when you use our apps and websites, why, and your rights. If you have a question, email <Link href="mailto:support@thekestongroup.com">support@thekestongroup.com</Link>.</p>
     <h2>Organisations and individuals</h2>
     <p><strong>If you use Keston through an organisation</strong> (for example an account created or managed by your employer, college or another organisation), that organisation decides what information is held about you and why. It is the controller of that information and Keston is its processor, acting on its written instructions under our agreement with it. Contact your organisation first about your information; we will help it respond. Your organisation’s administrators can see and manage the information in its accounts.</p>
     <p><strong>If you use Keston as an individual</strong>, Keston is the controller of your account information.</p>
@@ -32,7 +33,7 @@ import Prose from '../components/Prose.vue'
     <h2>How long we keep it</h2>
     <p>We keep account information while your account is active, and security logs only as long as needed for security and troubleshooting. Organisations can ask us to delete their users’ information.</p>
     <h2>Your rights</h2>
-    <p>Under UK data protection law you can ask to see, correct, delete or restrict the use of your information, object to its use, and ask for a copy in a portable format. Email us to do any of these. If you are unhappy with how we handle your information you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+    <p>Under UK data protection law you can ask to see, correct, delete or restrict the use of your information, object to its use, and ask for a copy in a portable format. Email us to do any of these. If you are unhappy with how we handle your information you can complain to the Information Commissioner’s Office at <Link href="https://ico.org.uk">ico.org.uk</Link>.</p>
     <h2>Changes</h2>
     <p>We will update this page when our practices change and change the date above.</p>
   </Prose>
