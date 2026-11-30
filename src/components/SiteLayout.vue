@@ -15,7 +15,7 @@ const footer = {
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col bg-background text-black">
+  <div class="flex min-h-dvh flex-col bg-background text-ink">
     <Header title="The Keston Group" title-to="/" :sign-in="false" sticky>
       <nav class="ml-6 hidden items-center gap-5 sm:flex" aria-label="Main">
         <Link href="/id/" :icon="false">Keston ID</Link>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Link } from '@thekestongroup/ui'
 import Prose from '../components/Prose.vue'
 </script>
 
@@ -21,14 +22,14 @@ import Prose from '../components/Prose.vue'
     <h2>Keston Utilities</h2>
     <p>The tools at utilities.keston.co are provided free and “as is”. They run in your browser on your own data. Check their output before relying on it (for example printed codes, generated passwords or edited PDFs) and keep your own backups.</p>
     <h2>Availability</h2>
-    <p>We work to keep our services running, but cannot promise they will always be available or error-free. See <a href="https://status.keston.co">status.keston.co</a> for current service status. We may change or withdraw features, and will give reasonable notice of significant changes where we can.</p>
+    <p>We work to keep our services running, but cannot promise they will always be available or error-free. See <Link href="https://status.keston.co">status.keston.co</Link> for current service status. We may change or withdraw features, and will give reasonable notice of significant changes where we can.</p>
     <h2>Our responsibility</h2>
     <p>Nothing in these terms limits liability that cannot be limited by law, including for death or personal injury caused by negligence, or for fraud. Subject to that, we are not liable for indirect or consequential loss, or loss of data, profit or business, and our total liability for anything arising from your use of a free service is limited to £100.</p>
     <h2>Privacy</h2>
-    <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle personal information.</p>
+    <p>Our <Link href="/privacy/">Privacy Policy</Link> explains how we handle personal information.</p>
     <h2>Changes and governing law</h2>
     <p>We may update these terms and will change the date above; continuing to use our services means you accept the update. These terms are governed by the law of England and Wales, and its courts have jurisdiction.</p>
     <h2>Contact</h2>
-    <p>Email <a href="mailto:support@thekestongroup.com">support@thekestongroup.com</a> or phone 01243 767070.</p>
+    <p>Email <Link href="mailto:support@thekestongroup.com">support@thekestongroup.com</Link> or phone 01243 767070.</p>
   </Prose>
 </template>
