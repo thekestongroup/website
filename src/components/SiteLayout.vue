@@ -7,9 +7,9 @@ const footer = {
   version: __APP_VERSION__,
   build: __APP_BUILD__ || undefined,
   links: [
-    { label: 'Help & support', href: '/help/', newTab: false },
-    { label: 'Privacy Policy', href: '/privacy/', newTab: false },
-    { label: 'Terms & Conditions', href: '/terms/', newTab: false }
+    { label: 'Help', href: '/help/', newTab: false },
+    { label: 'Privacy', href: '/privacy/', newTab: false },
+    { label: 'Terms', href: '/terms/', newTab: false }
   ]
 }
 </script>
