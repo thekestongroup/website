@@ -7,9 +7,9 @@ const footer = {
   version: __APP_VERSION__,
   build: __APP_BUILD__ || undefined,
   links: [
-    { label: 'Help & support', href: '/help/', newTab: false },
-    { label: 'Privacy Policy', href: '/privacy/', newTab: false },
-    { label: 'Terms & Conditions', href: '/terms/', newTab: false }
+    { label: 'Help', href: '/help/', newTab: false },
+    { label: 'Privacy', href: '/privacy/', newTab: false },
+    { label: 'Terms', href: '/terms/', newTab: false }
   ]
 }
 </script>
@@ -23,7 +23,7 @@ const footer = {
       </nav>
       <template #trailing><AppLauncher /></template>
     </Header>
-    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
+    <main class="flex-1">
       <slot />
     </main>
     <Footer v-bind="footer" />
