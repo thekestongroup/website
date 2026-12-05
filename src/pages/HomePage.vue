@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card, Link } from '@thekestongroup/ui'
+import { Card, Link, PageHero, PageSection } from '@thekestongroup/ui'
 
 // Wording is a first draft: replace with the real descriptions.
 const products = [
@@ -10,18 +10,17 @@ const products = [
 </script>
 
 <template>
-  <h1 class="text-2xl font-bold">The Keston Group</h1>
-  <p class="mt-3 max-w-prose text-lg text-ink/65">Software for organisations.</p>
-
-  <h2 class="mt-10 text-lg font-bold">Our products</h2>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-3">
-    <li v-for="p in products" :key="p.name">
-      <Card :title="p.name" :heading-level="3" class="h-full">
-        <p class="text-sm text-ink/65">{{ p.text }}</p>
-        <template #footer>
-          <Link :href="p.href" :new-tab="p.external">{{ p.external ? 'Open' : 'Find out more' }}</Link>
-        </template>
-      </Card>
-    </li>
-  </ul>
+  <PageHero title="The Keston Group" description="Software for organisations." />
+  <PageSection title="Our products" padding="lg" background="surface">
+    <ul class="grid gap-6 sm:grid-cols-3">
+      <li v-for="p in products" :key="p.name">
+        <Card :title="p.name" :heading-level="3" class="h-full">
+          <p class="text-sm text-ink/65">{{ p.text }}</p>
+          <template #footer>
+            <Link :href="p.href" :new-tab="p.external">{{ p.external ? 'Open' : 'Find out more' }}</Link>
+          </template>
+        </Card>
+      </li>
+    </ul>
+  </PageSection>
 </template>
