@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@thekestongroup/ui'
-import Prose from '../components/Prose.vue'
+import { Link, Prose } from '@thekestongroup/ui'
 </script>
 
 <template>

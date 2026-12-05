@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Button } from '@thekestongroup/ui'
-import Prose from '../components/Prose.vue'
+import { Button, Prose } from '@thekestongroup/ui'
 // Wording is a first draft: replace with the real marketing copy.
 </script>
 
