@@ -23,7 +23,7 @@ const footer = {
       </nav>
       <template #trailing><AppLauncher /></template>
     </Header>
-    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
+    <main class="flex-1">
       <slot />
     </main>
     <Footer v-bind="footer" />
