@@ -5,9 +5,11 @@ import tailwindcss from '@tailwindcss/vite'
 import pkg from './package.json' with { type: 'json' }
 
 // Production-only Content-Security-Policy: the site loads only its own files and makes no requests.
+// img-src data: Keston UI's app icons (the launcher) are built into it as
+// inline pictures.
 // style-src-attr: the pre-built pages carry a few style="" attributes (the
 // mockups' animation timings).
-const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "style-src-attr 'unsafe-inline'", "font-src 'self'", "img-src 'self'", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ')
+const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "style-src-attr 'unsafe-inline'", "font-src 'self'", "img-src 'self' data:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ')
 
 function csp(): Plugin {
   return {
