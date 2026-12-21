@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
 import GetStarted from '../components/GetStarted.vue'
+import ScrollCue from '../components/ScrollCue.vue'
 import HeroCluster from '../components/mockups/HeroCluster.vue'
 import { vReveal } from '../lib/motion'
 
@@ -22,7 +23,7 @@ const togetherIcons = [LogIn, Settings2, LogOut]
 
 <template>
   <PageHero orientation="horizontal" :headline="t('home.hero.headline')" :title="t('home.hero.title')" :description="t('home.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
-    <template #actions><GetStarted /></template>
+    <template #actions><div><GetStarted /><ScrollCue /></div></template>
     <HeroCluster />
   </PageHero>
 

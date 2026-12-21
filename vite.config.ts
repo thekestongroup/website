@@ -34,6 +34,7 @@ export default defineConfig({
         admin: page('admin'),
         'social-organisations': page('social/organisations'),
         contact: page('contact'),
+        about: page('about'),
         privacy: page('privacy'),
         terms: page('terms')
       }

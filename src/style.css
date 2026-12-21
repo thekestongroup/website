@@ -94,6 +94,16 @@ html[data-app] main > :first-child {
    to the slide-ins (`translate`) and floating rather than fighting them. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Story chapters (StoryChapter.vue): the words rise and the mockup tips
+       up as a chapter slides in; the chapter beneath sinks back. Each one's
+       timeline is set on the element itself. */
+    .chapter-words { animation: words-in linear both; animation-range: entry 0% entry 90%; }
+    @keyframes words-in { from { transform: translateY(8rem); opacity: 0; } }
+    .chapter-media { transform-origin: 50% 100%; animation: media-in linear both; animation-range: entry 15% entry 100%; }
+    @keyframes media-in { from { transform: perspective(1400px) rotateX(28deg) translateY(10rem) scale(0.8); opacity: 0; } }
+    .chapter-sink { transform-origin: 50% 0%; animation: sink-back linear both; animation-range: entry 0% entry 100%; }
+    @keyframes sink-back { to { transform: scale(0.92); opacity: 0.55; filter: blur(2px); } }
+
     .scroll-progress { animation: grow linear both; animation-timeline: scroll(root); }
     @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 

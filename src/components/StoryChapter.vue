@@ -1,0 +1,37 @@
+<script setup lang="ts">
+// One chapter of a page's story (Story): a numbered label, big words, and a
+// mockup that plays out once the chapter has landed. Pinned to the screen;
+// the next chapter slides over it.
+import { computed } from 'vue'
+import { PageSection } from '@thekestongroup/ui'
+
+const props = defineProps<{ n: number; count: number; label: string; title: string; description: string; flip?: boolean; background?: 'none' | 'surface' }>()
+const self = computed(() => ({ viewTimelineName: `--chapter-${props.n}` }))
+// Sinks back as the next chapter arrives (style.css, .chapter-sink).
+const next = computed(() => (props.n < props.count ? { animationTimeline: `--chapter-${props.n + 1}` } : undefined))
+const mine = computed(() => ({ animationTimeline: `--chapter-${props.n}` }))
+</script>
+
+<template>
+  <div class="chapter sticky top-12" :style="self">
+    <div :class="['chapter-card overflow-hidden rounded-t-[2rem] bg-background border-t border-ink/10 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]', next && 'chapter-sink']" :style="next">
+      <PageSection width="wide" padding="none" :background="background ?? (n % 2 ? 'surface' : 'none')" class="flex min-h-[calc(100dvh-3rem)] items-center py-8 lg:py-16">
+        <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
+          <div :class="['chapter-words flex flex-col gap-3 lg:gap-4', flip && 'lg:order-2']" :style="mine">
+            <p class="flex items-center gap-3 text-sm font-bold tracking-wide text-accent-fg uppercase">
+              <span class="tabular-nums">{{ String(n).padStart(2, '0') }} / {{ String(count).padStart(2, '0') }}</span>
+              <span class="h-px w-8 bg-current" aria-hidden="true" />
+              {{ label }}
+            </p>
+            <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-5xl">{{ title }}</h2>
+            <p class="max-w-prose text-base text-pretty text-ink/65 sm:text-lg">{{ description }}</p>
+            <slot name="text" />
+          </div>
+          <div class="chapter-media min-w-0" :style="mine">
+            <slot />
+          </div>
+        </div>
+      </PageSection>
+    </div>
+  </div>
+</template>

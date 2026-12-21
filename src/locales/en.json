@@ -3,12 +3,11 @@
     "name": "The Keston Group",
     "nav": {
       "label": "Main",
-      "id": "ID",
-      "admin": "Admin",
-      "social": "Social",
       "contact": "Contact",
       "menu": "Menu",
-      "close": "Close menu"
+      "close": "Close menu",
+      "apps": "Our apps",
+      "about": "About"
     },
     "audience": {
       "personal": "For Personal Use",
@@ -22,13 +21,15 @@
       "contact": "Contact",
       "privacy": "Privacy",
       "terms": "Terms",
-      "utilities": "Keston Utilities"
+      "utilities": "Keston Utilities",
+      "about": "About"
     },
     "cta": {
       "title": "Ready when you are.",
       "description": "Set up your organisation in minutes. It's free to get started."
     },
-    "faq": "Good to know"
+    "faq": "Good to know",
+    "scrollCue": "Scroll to see how it works"
   },
   "mock": {
     "people": {
@@ -132,7 +133,8 @@
           "text": "Room's booked ✅"
         }
       ],
-      "seen": "Everyone's seen it"
+      "seen": "Everyone's seen it",
+      "typing": "Someone is typing"
     },
     "post": {
       "author": "ella",
@@ -307,6 +309,12 @@
         "q": "How much does it cost?",
         "a": "It's free to get started."
       }
+    ],
+    "story": [
+      "The problem",
+      "The fix",
+      "Someone leaves",
+      "Peace of mind"
     ]
   },
   "admin": {
@@ -375,6 +383,10 @@
         "q": "How much does it cost?",
         "a": "It's free to get started."
       }
+    ],
+    "story": [
+      "One change",
+      "Your people"
     ]
   },
   "social": {
@@ -453,6 +465,10 @@
         "q": "How much does it cost?",
         "a": "It's free to get started."
       }
+    ],
+    "story": [
+      "Celebrate",
+      "Your spaces"
     ]
   },
   "contact": {
@@ -472,5 +488,35 @@
     "privacyDescription": "How The Keston Group handles personal information.",
     "terms": "Terms & Conditions | The Keston Group",
     "termsDescription": "The terms for using The Keston Group's apps and websites."
+  },
+  "about": {
+    "title": "About The Keston Group | Software that works together",
+    "description": "The Keston Group makes Keston ID, Keston Admin and Keston Social: apps for organisations that are built to work together.",
+    "hero": {
+      "headline": "About us",
+      "title": "Software that works together.",
+      "description": "We're The Keston Group. We make apps for organisations that are built to work together from day one, so your team spends less time on logins, settings and long email threads, and more time on the work."
+    },
+    "what": {
+      "title": "What we make",
+      "description": "Keston ID for signing in, Keston Admin for running it all, and Keston Social for talking to each other. Each one is good on its own. Together, they're better, and there's more on the way."
+    },
+    "how": {
+      "title": "How we build",
+      "items": [
+        {
+          "title": "Together by design",
+          "text": "Every app signs in with Keston ID and is set up in Keston Admin. Change something once and it updates everywhere."
+        },
+        {
+          "title": "Simple first",
+          "text": "Bold, clear and quick to learn, so nobody needs a manual to get going."
+        },
+        {
+          "title": "Free to get started",
+          "text": "Set up your organisation in minutes, at no cost."
+        }
+      ]
+    }
   }
 }

@@ -1,6 +1,7 @@
 // Every page: its component, address and what search engines and link
 // previews show (keys in locales/en.json).
 import type { Component } from 'vue'
+import AboutPage from './pages/AboutPage.vue'
 import AdminPage from './pages/AdminPage.vue'
 import ContactPage from './pages/ContactPage.vue'
 import HomePage from './pages/HomePage.vue'
@@ -38,6 +39,7 @@ export const pages: Record<string, PageInfo> = {
     product: 'Keston Social for Orgs',
   },
   contact: { component: ContactPage, path: '/contact/', title: 'contact.title', description: 'contact.description', image: 'home.png' },
+  about: { component: AboutPage, path: '/about/', title: 'about.title', description: 'about.description', image: 'home.png' },
   privacy: { component: PrivacyPage, path: '/privacy/', title: 'legal.privacy', description: 'legal.privacyDescription', image: 'home.png' },
   terms: { component: TermsPage, path: '/terms/', title: 'legal.terms', description: 'legal.termsDescription', image: 'home.png' },
 }
