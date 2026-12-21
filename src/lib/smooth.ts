@@ -10,8 +10,7 @@ import 'lenis/dist/lenis.css'
 import { reducedMotion } from './motion'
 
 const HEADER = 48 // the sticky header, which a pinned chapter sits under
-const GAP = 200 // ms without scrolling that makes the next scroll a new move
-const HOLD = 500 // ms a chapter stays put after a move before scrolling that never paused moves on
+const GAP = 150 // ms without scrolling that makes the next scroll a new move
 
 export function smoothScroll() {
   if (reducedMotion()) return
@@ -43,9 +42,9 @@ export function smoothScroll() {
       const inStory = y >= first - 2 && y <= end + 2
       const arriving = (down && y < first && y + deltaY * 2 > first - vh * 0.5) || (!down && y > end && y - Math.abs(deltaY) * 2 < end + vh * 0.5)
       if (!inStory && !arriving) return true
-      // A new scroll, or one that has carried on past the hold, moves; running
-      // into the story always does.
-      if (now < busyUntil || Math.abs(deltaY) < 2 || !(fresh || arriving || now > busyUntil + HOLD)) return false
+      // Each chapter is locked until a new scroll starts (a trackpad's coasting
+      // after a move doesn't count); running into the story always moves.
+      if (now < busyUntil || Math.abs(deltaY) < 2 || !(fresh || arriving)) return false
       let target: number
       if (arriving) target = down ? first : end
       else if (down) target = pins.find((p) => p > y + 2) ?? end + vh // after the last: on into the page
@@ -57,4 +56,20 @@ export function smoothScroll() {
   })
   place()
   new ResizeObserver(place).observe(document.body)
+
+  // Never left between chapters: whenever scrolling settles inside the story
+  // off a chapter (the scroll bar, keys, anything the above didn't catch),
+  // glide to the nearest one.
+  let settle: ReturnType<typeof setTimeout> | undefined
+  lenis.on('scroll', () => {
+    clearTimeout(settle)
+    settle = setTimeout(() => {
+      if (!pins.length || performance.now() < busyUntil) return
+      const y = window.scrollY
+      if (y < pins[0]! - 2 || y > pins[pins.length - 1]! + 2 || pins.some((p) => Math.abs(p - y) <= 2)) return
+      const nearest = pins.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a))
+      busyUntil = performance.now() + MOVE * 1000
+      lenis.scrollTo(nearest, { duration: MOVE * 0.7, lock: true })
+    }, 160)
+  })
 }
