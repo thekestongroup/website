@@ -17,8 +17,9 @@ const { t } = useI18n()
 @media (prefers-reduced-motion: no-preference) {
   .cue { animation: bob 1.6s ease-in-out infinite; }
 }
+/* Centred on the text: as far above it as below. */
 @keyframes bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 5px; }
+  0%, 100% { translate: 0 -3px; }
+  50% { translate: 0 3px; }
 }
 </style>
