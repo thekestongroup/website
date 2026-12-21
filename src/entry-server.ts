@@ -51,5 +51,5 @@ export function head(name: string): string {
 /** Every page, for sitemap.xml. */
 export const sitemap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(pages)
-    .map((p) => `  <url><loc>${SITE}${p.path}</loc></url>`)
+    .map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`

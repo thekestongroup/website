@@ -176,7 +176,7 @@
   },
   "home": {
     "title": "Software that connects your organisation | The Keston Group",
-    "description": "One login, one place to manage it all, one place to talk. Keston ID, Keston Admin and Keston Social, built for UK small and medium businesses. Free to get started.",
+    "description": "One login, one place to manage it all, one place to talk. Keston ID, Admin and Social, built for UK small and medium businesses. Free to get started.",
     "hero": {
       "headline": "For organisations",
       "title": "Everything your organisation runs on. Connected.",
@@ -240,8 +240,8 @@
     "statement": "Three apps. Working as one."
   },
   "id": {
-    "title": "Keston ID: single sign-on for UK businesses | One login for every app",
-    "description": "One password, one login for Keston and the apps your team already uses. Passkeys, two-step sign-in and conditional access built in. Offboard a leaver in one click. Free to get started.",
+    "title": "Keston ID: single sign-on (SSO) for UK businesses",
+    "description": "One login for Keston and the apps your team already uses. Passkeys, two-step sign-in and conditional access built in. Offboard in one click. Free to start.",
     "hero": {
       "headline": "Keston ID",
       "title": "One login. Every app. Zero password chaos.",
@@ -320,7 +320,7 @@
     "statement": "No more password spreadsheets."
   },
   "admin": {
-    "title": "Keston Admin: manage your organisation's people, apps and settings in one place",
+    "title": "Keston Admin: manage users, apps and settings in one place",
     "description": "Easy admin, all in one place. Add people, manage groups, connect apps and set policies once, and every app updates automatically. Free to get started.",
     "hero": {
       "headline": "Keston Admin",
@@ -393,7 +393,7 @@
   },
   "social": {
     "title": "Keston Social for Orgs: your organisation's social hub",
-    "description": "Chats, servers and a feed for your whole organisation. Celebrate wins, build your team and swap endless email threads for clear conversations. Free to get started.",
+    "description": "Chats, servers and a feed for your whole organisation. Celebrate wins, build your team and swap endless email threads for clear conversations. Free to start.",
     "hero": {
       "headline": "Keston Social for Orgs",
       "title": "Your organisation's social hub.",
