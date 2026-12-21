@@ -1,7 +1,9 @@
 <script setup lang="ts">
 // One chapter of a page's story (Story): a numbered label, big words, and a
-// mockup that plays out once the chapter has landed. Pinned to the screen;
-// the next chapter slides over it.
+// mockup that plays out once the chapter has landed. The chapter is a tall
+// track (style.css, .chapter) with a screen-sized panel pinned inside it: the
+// panel slides up, stays put while you read, then the next chapter's panel
+// slides over it. The animations follow the track, not the pinned panel.
 import { computed } from 'vue'
 import { PageSection } from '@thekestongroup/ui'
 
@@ -13,9 +15,9 @@ const mine = computed(() => ({ animationTimeline: `--chapter-${props.n}` }))
 </script>
 
 <template>
-  <div class="chapter sticky top-12" :style="self">
-    <div :class="['chapter-card overflow-hidden rounded-t-[2rem] bg-background border-t border-ink/10 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]', next && 'chapter-sink']" :style="next">
-      <PageSection width="wide" padding="none" :background="background ?? (n % 2 ? 'surface' : 'none')" class="flex min-h-[calc(100dvh-3rem)] items-center py-8 lg:py-16">
+  <div class="chapter relative" :style="self">
+    <div :class="['chapter-card sticky top-12 h-[calc(100dvh-3rem)] overflow-hidden rounded-t-[2rem] bg-background border-t border-ink/10 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]', next && 'chapter-sink']" :style="next">
+      <PageSection width="wide" padding="none" :background="background ?? (n % 2 ? 'surface' : 'none')" class="flex h-full items-center py-6 lg:py-12">
         <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
           <div :class="['chapter-words flex flex-col gap-3 lg:gap-4', flip && 'lg:order-2']" :style="mine">
             <p class="flex items-center gap-3 text-sm font-bold tracking-wide text-accent-fg uppercase">
