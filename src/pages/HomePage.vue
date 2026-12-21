@@ -4,6 +4,9 @@ import { ArrowRight, KeyRound, LayoutDashboard, LogIn, LogOut, MessagesSquare, S
 import { Card, PageHero, PageSection } from '@thekestongroup/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Statement from '../components/Statement.vue'
+import Marquee from '../components/Marquee.vue'
+import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
 import GetStarted from '../components/GetStarted.vue'
@@ -22,10 +25,13 @@ const togetherIcons = [LogIn, Settings2, LogOut]
 </script>
 
 <template>
-  <PageHero orientation="horizontal" :headline="t('home.hero.headline')" :title="t('home.hero.title')" :description="t('home.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+  <PageHero orientation="horizontal" :headline="t('home.hero.headline')" :description="t('home.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+    <template #title><KineticText :text="t('home.hero.title')" /></template>
     <template #actions><div><GetStarted /><ScrollCue /></div></template>
-    <HeroCluster />
+    <div class="hero-media"><HeroCluster /></div>
   </PageHero>
+
+  <Marquee key-path="home.marquee" />
 
   <PageSection :title="t('home.products.title')" :description="t('home.products.description')" padding="lg" width="wide" background="surface" align="center">
     <ul class="grid gap-6 md:grid-cols-3">
@@ -44,6 +50,8 @@ const togetherIcons = [LogIn, Settings2, LogOut]
       </li>
     </ul>
   </PageSection>
+
+  <Statement :text="t('home.hero.description')" />
 
   <PageSection :title="t('home.together.title')" padding="lg" width="wide" :ui="{ title: 'text-4xl' }">
     <ol class="grid gap-8 md:grid-cols-3">

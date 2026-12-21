@@ -94,6 +94,21 @@ html[data-app] main > :first-child {
 .chapter:last-child { height: calc(100dvh - 3rem + 40vh); }
 .chapter + .chapter { margin-top: calc(-1 * (100dvh - 3rem)); }
 
+/* Statements (Statement.vue) hold the screen for a couple of screens of
+   scrolling; the big moving words (Marquee.vue) can be outlined. */
+.statement { height: 230vh; }
+.marquee-outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.kw-clip { display: inline-block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: bottom; }
+
+/* Played once as a page opens: the headline's words slam up in turn and the
+   picture swings in from the side. */
+@media (prefers-reduced-motion: no-preference) {
+  .kw-load { animation: word-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
+  .hero-media { animation: swing-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+}
+@keyframes word-up { from { transform: translateY(110%) rotate(8deg); filter: blur(8px); opacity: 0; } }
+@keyframes swing-in { from { transform: perspective(1400px) rotateY(-28deg) translateX(12%) scale(0.85); opacity: 0; filter: blur(10px); } }
+
 /* Movement tied to scrolling (where the browser supports it, and never for
    people who've asked for less motion): things tilt up, drift in and pop as
    they cross the screen, the top of the page sinks away behind what comes
@@ -109,7 +124,32 @@ html[data-app] main > :first-child {
     .chapter-media { transform-origin: 50% 100%; animation: media-in linear both; animation-range: cover 15vh cover 95vh; }
     @keyframes media-in { from { transform: perspective(1400px) rotateX(28deg) translateY(10rem) scale(0.8); opacity: 0; } }
     .chapter-sink { transform-origin: 50% 0%; animation: sink-back linear both; animation-range: cover 0vh cover calc(100vh - 3rem); }
-    @keyframes sink-back { to { transform: scale(0.92); opacity: 0.55; filter: blur(2px); } }
+    @keyframes sink-back { to { transform: perspective(1200px) rotateX(14deg) scale(0.82); opacity: 0.4; filter: blur(4px) brightness(0.6); } }
+
+    /* Chapter titles' words, each a beat after the last. */
+    .kw-scroll { animation: word-up linear both; animation-range: cover calc(8vh + var(--i) * 4vh) cover calc(40vh + var(--i) * 4vh); }
+    /* The page's colour wipes off a chapter as it arrives, like a cut. */
+    .chapter-wipe { transform-origin: 50% 0%; animation: wipe linear both; animation-range: cover 10vh cover 75vh; }
+    @keyframes wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    /* A slow camera push on the picture while you read. */
+    .chapter-camera { animation: camera linear both; animation-range: cover 90vh cover 190vh; }
+    @keyframes camera { from { transform: scale(1); } to { transform: scale(1.1) translateY(-3%) rotate(-1.5deg); } }
+    /* The giant chapter number drifts across behind. */
+    .chapter-number { animation: number-drift linear both; animation-range: cover 0% cover 100%; }
+    @keyframes number-drift { from { transform: translateX(20%); } to { transform: translateX(-30%); } }
+
+    /* Statements: each word lights up in turn while the camera pushes in. */
+    .statement-text { animation: push linear both; animation-range: contain 0% contain 100%; }
+    @keyframes push { from { transform: scale(0.88); } to { transform: scale(1.06); } }
+    .sw { animation: light linear both; animation-range: contain calc(var(--i) / var(--n) * 80%) contain calc((var(--i) + 1) / var(--n) * 80%); }
+    @keyframes light { from { opacity: 0.12; filter: blur(3px); } }
+
+    /* The big words pan across, one row each way. */
+    .marquee-row { animation-timeline: view(); animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+    .marquee-left { animation-name: pan-left; }
+    .marquee-right { animation-name: pan-right; }
+    @keyframes pan-left { from { transform: translateX(0); } to { transform: translateX(-40%); } }
+    @keyframes pan-right { from { transform: translateX(-40%); } to { transform: translateX(0); } }
 
     .scroll-progress { animation: grow linear both; animation-timeline: scroll(root); }
     @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

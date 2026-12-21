@@ -2,6 +2,9 @@
 // Keston Social for Organisations: the organisation's social hub.
 import { PageHero, PageSection } from '@thekestongroup/ui'
 import { useI18n } from 'vue-i18n'
+import Statement from '../components/Statement.vue'
+import Marquee from '../components/Marquee.vue'
+import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
 import ScrollCue from '../components/ScrollCue.vue'
@@ -20,10 +23,15 @@ const label = (i: number) => rt((tm('social.story') as unknown[])[i] as never)
 </script>
 
 <template>
-  <PageHero orientation="horizontal" :headline="t('social.hero.headline')" :title="t('social.hero.title')" :description="t('social.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+  <PageHero orientation="horizontal" :headline="t('social.hero.headline')" :description="t('social.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+    <template #title><KineticText :text="t('social.hero.title')" /></template>
     <template #actions><div><GetStarted /><ScrollCue /></div></template>
-    <ChatPreview />
+    <div class="hero-media"><ChatPreview /></div>
   </PageHero>
+
+  <Marquee key-path="social.marquee" />
+
+  <Statement :text="t('social.prefer.description')" />
 
   <PageSection :title="t('social.prefer.title')" :description="t('social.prefer.description')" padding="lg" width="wide" align="center" background="surface" :ui="{ title: 'text-4xl sm:text-5xl' }">
     <div v-reveal><EmailVsChat :email-label="t('social.prefer.email')" :chat-label="t('social.prefer.chat')" /></div>

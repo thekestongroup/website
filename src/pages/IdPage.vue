@@ -4,6 +4,9 @@ import { Fingerprint, ShieldCheck, SlidersHorizontal } from '@lucide/vue'
 import { Card, PageHero, PageSection } from '@thekestongroup/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Statement from '../components/Statement.vue'
+import Marquee from '../components/Marquee.vue'
+import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
 import GetStarted from '../components/GetStarted.vue'
@@ -24,10 +27,15 @@ const icons = [Fingerprint, ShieldCheck, SlidersHorizontal]
 </script>
 
 <template>
-  <PageHero orientation="horizontal" :headline="t('id.hero.headline')" :title="t('id.hero.title')" :description="t('id.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+  <PageHero orientation="horizontal" :headline="t('id.hero.headline')" :description="t('id.hero.description')" :ui="{ title: 'text-5xl sm:text-6xl' }">
+    <template #title><KineticText :text="t('id.hero.title')" /></template>
     <template #actions><div><GetStarted /><ScrollCue /></div></template>
-    <AppConnect />
+    <div class="hero-media"><AppConnect /></div>
   </PageHero>
+
+  <Marquee key-path="id.marquee" />
+
+  <Statement :text="t('id.chaos.description')" />
 
   <Story :count="4">
     <StoryChapter :n="1" :count="4" :label="label(0)" :title="t('id.chaos.title')" :description="t('id.chaos.description')">
@@ -58,7 +66,8 @@ const icons = [Fingerprint, ShieldCheck, SlidersHorizontal]
     </ul>
   </PageSection>
 
-  <PageSection class="scroll-zoom" padding="lg" align="center" :title="t('id.teamIn.title')" :description="t('id.teamIn.description')" :ui="{ title: 'text-4xl sm:text-6xl' }">
+  <Statement :text="t('id.teamIn.title')" />
+  <PageSection padding="md" align="center" :description="t('id.teamIn.description')">
     <div class="flex justify-center"><GetStarted center /></div>
   </PageSection>
 

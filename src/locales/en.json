@@ -236,6 +236,12 @@
         "q": "Do I have to use all three?",
         "a": "No. Each works on its own, but they're built to work together, so using them together saves the most time."
       }
+    ],
+    "marquee": [
+      "Keston ID",
+      "Keston Admin",
+      "Keston Social",
+      "Built to work together"
     ]
   },
   "id": {
@@ -315,6 +321,12 @@
       "The fix",
       "Someone leaves",
       "Peace of mind"
+    ],
+    "marquee": [
+      "One login",
+      "Every app",
+      "Offboard in one click",
+      "Your team in"
     ]
   },
   "admin": {
@@ -387,6 +399,11 @@
     "story": [
       "One change",
       "Your people"
+    ],
+    "marquee": [
+      "Change it once",
+      "Updates everywhere",
+      "All in one place"
     ]
   },
   "social": {
@@ -469,6 +486,11 @@
     "story": [
       "Celebrate",
       "Your spaces"
+    ],
+    "marquee": [
+      "Celebrate wins",
+      "Fewer emails",
+      "One place to talk"
     ]
   },
   "contact": {
