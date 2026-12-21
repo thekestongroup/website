@@ -237,12 +237,7 @@
         "a": "No. Each works on its own, but they're built to work together, so using them together saves the most time."
       }
     ],
-    "marquee": [
-      "Keston ID",
-      "Keston Admin",
-      "Keston Social",
-      "Built to work together"
-    ]
+    "statement": "Three apps. Working as one."
   },
   "id": {
     "title": "Keston ID: single sign-on for UK businesses | One login for every app",
@@ -322,12 +317,7 @@
       "Someone leaves",
       "Peace of mind"
     ],
-    "marquee": [
-      "One login",
-      "Every app",
-      "Offboard in one click",
-      "Your team in"
-    ]
+    "statement": "No more password spreadsheets."
   },
   "admin": {
     "title": "Keston Admin: manage your organisation's people, apps and settings in one place",
@@ -399,11 +389,6 @@
     "story": [
       "One change",
       "Your people"
-    ],
-    "marquee": [
-      "Change it once",
-      "Updates everywhere",
-      "All in one place"
     ]
   },
   "social": {
@@ -487,11 +472,7 @@
       "Celebrate",
       "Your spaces"
     ],
-    "marquee": [
-      "Celebrate wins",
-      "Fewer emails",
-      "One place to talk"
-    ]
+    "statement": "Less email. More getting on with it."
   },
   "contact": {
     "title": "Contact The Keston Group",

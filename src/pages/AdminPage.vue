@@ -3,7 +3,6 @@
 import { PageHero } from '@thekestongroup/ui'
 import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
-import Marquee from '../components/Marquee.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
@@ -26,8 +25,6 @@ const label = (i: number) => rt((tm('admin.story') as unknown[])[i] as never)
     <template #actions><div><GetStarted /><ScrollCue /></div></template>
     <div class="hero-media"><AdminOverview /></div>
   </PageHero>
-
-  <Marquee key-path="admin.marquee" />
 
   <Statement :text="t('admin.once.title')" />
 

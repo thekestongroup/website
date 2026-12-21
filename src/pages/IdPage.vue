@@ -5,7 +5,6 @@ import { Card, PageHero, PageSection } from '@thekestongroup/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
-import Marquee from '../components/Marquee.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
@@ -33,9 +32,7 @@ const icons = [Fingerprint, ShieldCheck, SlidersHorizontal]
     <div class="hero-media"><AppConnect /></div>
   </PageHero>
 
-  <Marquee key-path="id.marquee" />
-
-  <Statement :text="t('id.chaos.description')" />
+  <Statement :text="t('id.statement')" />
 
   <Story :count="4">
     <StoryChapter :n="1" :count="4" :label="label(0)" :title="t('id.chaos.title')" :description="t('id.chaos.description')">

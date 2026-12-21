@@ -1,11 +1,10 @@
 <script setup lang="ts">
 // Home: everything working together, then each product.
-import { ArrowRight, KeyRound, LayoutDashboard, LogIn, LogOut, MessagesSquare, Settings2 } from '@lucide/vue'
+import { ArrowRight, LogIn, LogOut, Settings2 } from '@lucide/vue'
 import { Card, PageHero, PageSection } from '@thekestongroup/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
-import Marquee from '../components/Marquee.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
@@ -16,10 +15,17 @@ import { vReveal } from '../lib/motion'
 
 const { t, tm, rt } = useI18n()
 const products = [
-  { key: 'id', href: '/id/', icon: KeyRound },
-  { key: 'admin', href: '/admin/', icon: LayoutDashboard },
-  { key: 'social', href: '/social/organisations/', icon: MessagesSquare },
+  { key: 'id', href: '/id/' },
+  { key: 'admin', href: '/admin/' },
+  { key: 'social', href: '/social/organisations/' },
 ]
+// Where the pointer is on a card, for its glow.
+function spot(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  el.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
 const together = computed(() => (tm('home.together.items') as { title: unknown; text: unknown }[]).map((i) => ({ title: rt(i.title as never), text: rt(i.text as never) })))
 const togetherIcons = [LogIn, Settings2, LogOut]
 </script>
@@ -31,19 +37,21 @@ const togetherIcons = [LogIn, Settings2, LogOut]
     <div class="hero-media"><HeroCluster /></div>
   </PageHero>
 
-  <Marquee key-path="home.marquee" />
-
   <PageSection :title="t('home.products.title')" :description="t('home.products.description')" padding="lg" width="wide" background="surface" align="center">
     <ul class="grid gap-6 md:grid-cols-3">
       <li v-for="(p, i) in products" :key="p.key" v-reveal="i">
-        <a :href="p.href" class="group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-focus">
-          <Card class="scroll-pop h-full transition group-hover:-translate-y-1 group-hover:shadow-xl">
-            <div class="flex h-full flex-col gap-3">
-              <component :is="p.icon" class="size-10 text-accent-fg" aria-hidden="true" />
-              <h3 class="text-xl font-bold">{{ t(`home.products.${p.key}.name`) }}</h3>
+        <!-- Each app in its own colour, with a glow that follows the pointer
+             (style.css, .app-card). -->
+        <a :href="p.href" :data-for="p.key" class="app-card group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-focus" @pointermove="spot">
+          <Card class="scroll-pop relative h-full overflow-hidden">
+            <span class="app-card-wash" aria-hidden="true" />
+            <span class="app-card-glow" aria-hidden="true" />
+            <div class="relative flex h-full flex-col gap-3">
+              <img :src="`/apps/${p.key}.svg`" alt="" class="app-card-icon size-14 rounded-2xl" />
+              <h3 class="app-card-name text-xl font-bold">{{ t(`home.products.${p.key}.name`) }}</h3>
               <p class="text-2xl font-bold tracking-tight">{{ t(`home.products.${p.key}.tagline`) }}</p>
               <p class="flex-1 text-ink/65">{{ t(`home.products.${p.key}.text`) }}</p>
-              <p class="flex items-center gap-1 font-bold text-accent-fg">{{ t('home.products.more') }} <ArrowRight class="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></p>
+              <p class="app-card-name flex items-center gap-1 font-bold">{{ t('home.products.more') }} <ArrowRight class="size-4 transition group-hover:translate-x-1.5" aria-hidden="true" /></p>
             </div>
           </Card>
         </a>
@@ -51,7 +59,7 @@ const togetherIcons = [LogIn, Settings2, LogOut]
     </ul>
   </PageSection>
 
-  <Statement :text="t('home.hero.description')" />
+  <Statement :text="t('home.statement')" />
 
   <PageSection :title="t('home.together.title')" padding="lg" width="wide" :ui="{ title: 'text-4xl' }">
     <ol class="grid gap-8 md:grid-cols-3">

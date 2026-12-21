@@ -64,9 +64,9 @@ html[data-app] main > :first-child {
 
 /* The header's products: hovered, or the page you're on, each lights up in
    its own app's colour. */
-.nav-app[data-for='id'] { --item: #2448ff; --item-fg: light-dark(#1532c8, #8fa3ff); }
-.nav-app[data-for='admin'] { --item: #6b3fe0; --item-fg: light-dark(#4a23b0, #b9a3f5); }
-.nav-app[data-for='social'] { --item: #d9531e; --item-fg: light-dark(#a8380b, #f59a6b); }
+[data-for='id'] { --item: #2448ff; --item-fg: light-dark(#1532c8, #8fa3ff); }
+[data-for='admin'] { --item: #6b3fe0; --item-fg: light-dark(#4a23b0, #b9a3f5); }
+[data-for='social'] { --item: #d9531e; --item-fg: light-dark(#a8380b, #f59a6b); }
 .nav-app[data-for] { transition: background-color 0.25s ease, color 0.25s ease; }
 .nav-app[data-for]:hover,
 .nav-app[data-for]:focus-visible,
@@ -74,6 +74,18 @@ html[data-app] main > :first-child {
   background-color: color-mix(in oklab, var(--item) 20%, transparent);
   color: var(--item-fg);
 }
+
+/* The home page's app cards: a wash of the app's colour from the top, the
+   name in it, and on hover the card lifts, its border lights up, a glow
+   follows the pointer and the icon jumps. */
+.app-card .app-card-name { color: var(--item-fg); }
+.app-card > * { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease; }
+.app-card-wash { position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--item) 16%, transparent), transparent 55%); transition: opacity 0.35s ease; }
+.app-card-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--item) 35%, transparent), transparent 70%); }
+.app-card-icon { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.35s ease; box-shadow: 0 10px 30px -10px var(--item); }
+.app-card:hover > *, .app-card:focus-visible > * { transform: translateY(-6px); border-color: var(--item); box-shadow: 0 30px 60px -25px var(--item); }
+.app-card:hover .app-card-glow, .app-card:focus-visible .app-card-glow { opacity: 1; }
+.app-card:hover .app-card-icon { transform: scale(1.15) rotate(-8deg); box-shadow: 0 16px 40px -8px var(--item); }
 
 /* Moving between pages animates (where the browser supports it): the header
    stays put while the old page sinks away and the new one, in its own
@@ -95,9 +107,8 @@ html[data-app] main > :first-child {
 .chapter + .chapter { margin-top: calc(-1 * (100dvh - 3rem)); }
 
 /* Statements (Statement.vue) hold the screen for a couple of screens of
-   scrolling; the big moving words (Marquee.vue) can be outlined. */
+   scrolling. */
 .statement { height: 230vh; }
-.marquee-outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-ink) 35%, transparent); }
 .kw-clip { display: inline-block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: bottom; }
 
 /* Played once as a page opens: the headline's words slam up in turn and the
@@ -144,12 +155,6 @@ html[data-app] main > :first-child {
     .sw { animation: light linear both; animation-range: contain calc(var(--i) / var(--n) * 80%) contain calc((var(--i) + 1) / var(--n) * 80%); }
     @keyframes light { from { opacity: 0.12; filter: blur(3px); } }
 
-    /* The big words pan across, one row each way. */
-    .marquee-row { animation-timeline: view(); animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
-    .marquee-left { animation-name: pan-left; }
-    .marquee-right { animation-name: pan-right; }
-    @keyframes pan-left { from { transform: translateX(0); } to { transform: translateX(-40%); } }
-    @keyframes pan-right { from { transform: translateX(-40%); } to { transform: translateX(0); } }
 
     .scroll-progress { animation: grow linear both; animation-timeline: scroll(root); }
     @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

@@ -3,7 +3,6 @@
 import { PageHero, PageSection } from '@thekestongroup/ui'
 import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
-import Marquee from '../components/Marquee.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
 import Faq from '../components/Faq.vue'
@@ -29,9 +28,7 @@ const label = (i: number) => rt((tm('social.story') as unknown[])[i] as never)
     <div class="hero-media"><ChatPreview /></div>
   </PageHero>
 
-  <Marquee key-path="social.marquee" />
-
-  <Statement :text="t('social.prefer.description')" />
+  <Statement :text="t('social.statement')" />
 
   <PageSection :title="t('social.prefer.title')" :description="t('social.prefer.description')" padding="lg" width="wide" align="center" background="surface" :ui="{ title: 'text-4xl sm:text-5xl' }">
     <div v-reveal><EmailVsChat :email-label="t('social.prefer.email')" :chat-label="t('social.prefer.chat')" /></div>
