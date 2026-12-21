@@ -2,7 +2,7 @@
 // Every page: the header (the products, Contact and Get started; a menu on
 // phones), the page, and the footer.
 import { ArrowRight, ChevronDown } from '@lucide/vue'
-import { AppLauncher, Button, Drawer, Footer, Header, Link, Popover } from '@thekestongroup/ui'
+import { AppLauncher, Button, kestonApps, Drawer, Footer, Header, Link, Popover } from '@thekestongroup/ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { CONTACT, GET_STARTED } from '../lib/links'
@@ -20,6 +20,13 @@ const apps = computed(() => [
   { app: 'id', name: t('home.products.id.name'), tagline: t('home.products.id.tagline'), href: '/id/' },
   { app: 'admin', name: t('home.products.admin.name'), tagline: t('home.products.admin.tagline'), href: '/admin/' },
   { app: 'social', name: t('home.products.social.name'), tagline: t('home.products.social.tagline'), href: '/social/organisations/' },
+])
+// The app launcher (the grid button): the apps the site is about, plus
+// Keston Utilities.
+const launcherApps = computed(() => [
+  ...kestonApps.filter((a) => a.id === 'id' || a.id === 'admin'),
+  { id: 'social', label: t('home.products.social.name').replace(' for Orgs', ''), href: 'https://social.keston.co', icon: { light: '/apps/social.svg' } },
+  ...kestonApps.filter((a) => a.id === 'utilities').map((a) => ({ ...a, label: t('site.footer.utilities') })),
 ])
 const links = computed(() => [
   { label: t('site.nav.contact'), href: CONTACT },
@@ -94,7 +101,7 @@ const footer = computed(() => ({
       </nav>
       <template #trailing>
         <Button as="a" :href="GET_STARTED" variant="primary" size="sm" class="max-sm:hidden">{{ t('site.getStarted') }}</Button>
-        <AppLauncher />
+        <AppLauncher :apps="launcherApps" />
       </template>
     </Header>
     <!-- How far down the page you are, in the page's colour (style.css). -->
