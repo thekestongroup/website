@@ -10,3 +10,23 @@
   --color-accent-fg: light-dark(#14161a, #f5f5f5);
   --color-focus: var(--color-accent-fg);
 }
+
+/* Sliding in as things come into view (lib/motion.ts). Only set by script,
+   and never for people who've asked for less motion. */
+[data-reveal] {
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal='hidden'] {
+  opacity: 0;
+  translate: 0 2rem;
+}
+
+/* The home page's floating cards. */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 6s ease-in-out infinite; }
+  .float-slow { animation: float 8s ease-in-out infinite; }
+}

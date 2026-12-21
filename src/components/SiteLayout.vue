@@ -1,29 +1,72 @@
 <script setup lang="ts">
-import { AppLauncher, Footer, Header, Link } from '@thekestongroup/ui'
+// Every page: the header (the products, Contact and Get started; a menu on
+// phones), the page, and the footer.
+import { ArrowRight } from '@lucide/vue'
+import { AppLauncher, Button, Drawer, Footer, Header, Link } from '@thekestongroup/ui'
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { CONTACT, GET_STARTED } from '../lib/links'
 
-// Pages on this site, so these stay in the same tab.
-const footer = {
-  appName: 'The Keston Group',
+const { t } = useI18n()
+const menu = ref(false)
+
+const nav = computed(() => [
+  { label: t('site.nav.id'), href: '/id/' },
+  { label: t('site.nav.admin'), href: '/admin/' },
+  { label: t('site.nav.social'), href: '/social/organisations/' },
+  { label: t('site.nav.contact'), href: CONTACT },
+])
+// "For Personal Use" / "For Organisations": ready, but hidden until the
+// personal side has pages of its own.
+const SHOW_AUDIENCE = false
+
+const footer = computed(() => ({
+  appName: t('site.name'),
   version: __APP_VERSION__,
   build: __APP_BUILD__ || undefined,
   links: [
-    { label: 'Help', href: '/help/', newTab: false },
-    { label: 'Privacy', href: '/privacy/', newTab: false },
-    { label: 'Terms', href: '/terms/', newTab: false }
-  ]
-}
+    { label: t('site.footer.contact'), href: CONTACT, newTab: false },
+    { label: t('site.footer.privacy'), href: '/privacy/', newTab: false },
+    { label: t('site.footer.terms'), href: '/terms/', newTab: false },
+  ],
+  moreLinks: [{ label: t('site.footer.utilities'), href: 'https://utilities.keston.co', newTab: true }],
+}))
 </script>
 
 <template>
   <div class="flex min-h-dvh flex-col bg-background text-ink">
-    <Header title="The Keston Group" title-to="/" :sign-in="false" sticky>
-      <nav class="ml-6 hidden items-center gap-5 sm:flex" aria-label="Main">
-        <Link href="/id/" :icon="false">Keston ID</Link>
-        <Link href="/help/" :icon="false">Help</Link>
+    <div v-if="SHOW_AUDIENCE" class="flex justify-center gap-4 bg-surface py-1.5 text-sm">
+      <Link href="/social/" :icon="false">{{ t('site.audience.personal') }}</Link>
+      <Link href="/" :icon="false" class="font-bold">{{ t('site.audience.organisations') }}</Link>
+    </div>
+    <Header
+      :title="t('site.name')"
+      logo="/favicon.svg"
+      title-to="/"
+      :sign-in="false"
+      sticky
+      menu
+      :menu-open="menu"
+      menu-controls="site-menu"
+      :menu-label="t('site.nav.menu')"
+      :ui="{ menu: 'lg:hidden' }"
+      @menu="menu = true"
+    >
+      <nav class="ml-6 hidden items-center gap-5 lg:flex" :aria-label="t('site.nav.label')">
+        <Link v-for="n in nav" :key="n.href" :href="n.href" :icon="false">{{ n.label }}</Link>
       </nav>
-      <template #trailing><AppLauncher /></template>
+      <template #trailing>
+        <Button as="a" :href="GET_STARTED" variant="primary" size="sm" class="max-sm:hidden">{{ t('site.getStarted') }}</Button>
+        <AppLauncher />
+      </template>
     </Header>
-    <main class="flex-1">
+    <Drawer id="site-menu" v-model:open="menu" :title="t('site.nav.menu')">
+      <nav class="flex flex-col gap-1 pb-4" :aria-label="t('site.nav.label')">
+        <a v-for="n in nav" :key="n.href" :href="n.href" class="rounded-lg px-3 py-3 text-lg font-bold hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-focus">{{ n.label }}</a>
+        <Button as="a" :href="GET_STARTED" variant="primary" size="lg" class="mt-3">{{ t('site.getStarted') }} <ArrowRight aria-hidden="true" /></Button>
+      </nav>
+    </Drawer>
+    <main class="flex-1 overflow-x-clip">
       <slot />
     </main>
     <Footer v-bind="footer" />
