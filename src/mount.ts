@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import { initTheme } from '@thekestongroup/ui'
 import { createPageApp } from './app'
+import { smoothScroll } from './lib/smooth'
 import './style.css'
 
 /** Brings a pre-built page to life (or builds it, in development). */
@@ -9,4 +10,5 @@ export function mountPage(page: Component) {
   initTheme()
   // The page's app, set on <html> when it was built (scripts/prerender.ts).
   createPageApp(page, document.documentElement.dataset.app).mount('#app')
+  smoothScroll()
 }
