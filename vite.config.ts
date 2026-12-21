@@ -5,7 +5,9 @@ import tailwindcss from '@tailwindcss/vite'
 import pkg from './package.json' with { type: 'json' }
 
 // Production-only Content-Security-Policy: the site loads only its own files and makes no requests.
-const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'", "img-src 'self'", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ')
+// style-src-attr: the pre-built pages carry a few style="" attributes (the
+// mockups' animation timings).
+const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self'", "style-src-attr 'unsafe-inline'", "font-src 'self'", "img-src 'self'", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ')
 
 function csp(): Plugin {
   return {
@@ -25,6 +27,17 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 0,
     target: 'es2022',
-    rollupOptions: { input: { home: resolve(import.meta.dirname, 'index.html'), id: page('id'), privacy: page('privacy'), terms: page('terms'), help: page('help') } }
+    rollupOptions: {
+      input: {
+        home: resolve(import.meta.dirname, 'index.html'),
+        id: page('id'),
+        admin: page('admin'),
+        'social-organisations': page('social/organisations'),
+        contact: page('contact'),
+        about: page('about'),
+        privacy: page('privacy'),
+        terms: page('terms')
+      }
+    }
   }
 })

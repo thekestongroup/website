@@ -1,10 +1,10 @@
 # thekestongroup.com
 
-The Keston Group website, built with Keston UI (Vite + Vue). One real HTML file per page (Home, Keston ID, Privacy, Terms, Help), deployed to GitHub Pages.
+The Keston Group website, built with Keston UI (Vite + Vue). One real HTML file per page (Home, Keston ID, Keston Admin, Keston Social for Orgs, Contact, Privacy, Terms), deployed to GitHub Pages.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Wording on Home and Keston ID is a first draft.
+Every page is pre-built as HTML at build time (`scripts/prerender.ts`), so search engines and link previews see the whole page. Words are in `src/locales/en.json`; share pictures are made with `sh scripts/og.sh`.

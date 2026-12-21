@@ -1,16 +1,14 @@
-import { createApp, h, type Component } from 'vue'
-import { createI18n } from 'vue-i18n'
-import { initTheme, uiMessages } from '@thekestongroup/ui'
-import SiteLayout from './components/SiteLayout.vue'
+import type { Component } from 'vue'
+import { initTheme } from '@thekestongroup/ui'
+import { createPageApp } from './app'
+import { smoothScroll } from './lib/smooth'
 import './style.css'
 
-const i18n = createI18n({ legacy: false, locale: 'en', fallbackLocale: 'en', messages: uiMessages })
-
-/** Mounts one page inside the shared header and footer. */
+/** Brings a pre-built page to life (or builds it, in development). */
 export function mountPage(page: Component) {
   // Light, dark or the device's setting: the person's saved choice (Footer).
   initTheme()
-  createApp({ render: () => h(SiteLayout, null, { default: () => h(page) }) })
-    .use(i18n)
-    .mount('#app')
+  // The page's app, set on <html> when it was built (scripts/prerender.ts).
+  createPageApp(page, document.documentElement.dataset.app).mount('#app')
+  smoothScroll()
 }

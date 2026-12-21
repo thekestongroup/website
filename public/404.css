@@ -1,0 +1,8 @@
+/* The 404 page: plain, as it's served for any missing address. */
+:root { color-scheme: light dark; font-family: Lato, system-ui, sans-serif; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: light-dark(#f5f5f5, #0a0a0a); color: light-dark(#14161a, #f5f5f5); }
+main { max-width: 36rem; padding: 2rem; }
+img { background: #fff; border-radius: 12px; padding: 6px; }
+h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; }
+p { font-size: 1.125rem; line-height: 1.6; opacity: 0.75; }
+a { color: inherit; }

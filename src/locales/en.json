@@ -1,0 +1,525 @@
+{
+  "site": {
+    "name": "The Keston Group",
+    "nav": {
+      "label": "Main",
+      "contact": "Contact",
+      "menu": "Menu",
+      "close": "Close menu",
+      "apps": "Our apps",
+      "about": "About"
+    },
+    "audience": {
+      "personal": "For Personal Use",
+      "organisations": "For Organisations"
+    },
+    "getStarted": "Get started",
+    "free": "Free to get started",
+    "orContact": "or {link}",
+    "contactUsInstead": "contact us instead",
+    "footer": {
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "utilities": "Keston Utilities",
+      "about": "About"
+    },
+    "cta": {
+      "title": "Ready when you are.",
+      "description": "Set up your organisation in minutes. It's free to get started."
+    },
+    "faq": "Good to know",
+    "scrollCue": "Scroll to see how it works"
+  },
+  "mock": {
+    "people": {
+      "priya": "Priya Shah",
+      "priyaRole": "Head of Sales",
+      "tom": "Tom Walker",
+      "tomRole": "Designer",
+      "sam": "Sam Okafor",
+      "samRole": "Operations",
+      "ella": "Ella Morgan",
+      "ellaRole": "HR Manager",
+      "jack": "Jack Turner",
+      "jackRole": "Account Manager",
+      "leaver": "Dan Hughes",
+      "leaverRole": "Left today"
+    },
+    "org": "Acme Ltd",
+    "apps": {
+      "social": "Keston Social",
+      "admin": "Keston Admin",
+      "payroll": "Payroll",
+      "crm": "CRM",
+      "files": "Files",
+      "helpdesk": "Help desk"
+    },
+    "signIn": {
+      "title": "Sign in to Acme Ltd",
+      "email": "priya{'@'}acme.co.uk",
+      "passkey": "Sign in with a passkey",
+      "signedIn": "Signed in to 6 apps"
+    },
+    "passwords": {
+      "notes": [
+        "Payroll: Summer2024!",
+        "CRM pw = acme123",
+        "files: Priya1!!",
+        "help desk: ask Tom",
+        "new CRM pw???",
+        "Password1 (old)"
+      ],
+      "one": "One sign-in"
+    },
+    "offboard": {
+      "title": "People",
+      "active": "Active",
+      "disable": "Disable",
+      "disabled": "Disabled",
+      "result": "Dan can't sign in to anything. Done."
+    },
+    "policy": {
+      "title": "Conditional access",
+      "rules": [
+        {
+          "name": "Passkey for Payroll",
+          "action": "Require a passkey"
+        },
+        {
+          "name": "Outside the office network",
+          "action": "Require two-step sign-in"
+        },
+        {
+          "name": "Contractors",
+          "action": "Sign in again every 8 hours"
+        }
+      ],
+      "on": "On"
+    },
+    "email": {
+      "subjects": [
+        "RE: RE: FW: Friday's meeting",
+        "RE: RE: RE: FW: Friday's meeting",
+        "RE: Friday's meeting (updated)",
+        "FW: RE: RE: Friday's meeting??",
+        "RE: RE: FW: RE: Friday's meeting FINAL",
+        "RE: which Friday?"
+      ],
+      "snippets": [
+        "Sorry, which version is the latest?",
+        "Adding Sam, who was missed off…",
+        "Please don't reply all.",
+        "Did anyone book the room?",
+        "See below. And below that.",
+        "Who's bringing the slides?"
+      ],
+      "count": "{n} emails",
+      "inbox": "Inbox"
+    },
+    "chat": {
+      "channel": "# friday-meeting",
+      "messages": [
+        {
+          "who": "priya",
+          "text": "Friday 10am, room 2. Slides here 👇"
+        },
+        {
+          "who": "tom",
+          "text": "Got them. I'll bring the prototype."
+        },
+        {
+          "who": "sam",
+          "text": "Room's booked ✅"
+        }
+      ],
+      "seen": "Everyone's seen it",
+      "typing": "Someone is typing"
+    },
+    "post": {
+      "author": "ella",
+      "text": "Huge congratulations to {'@'}Priya and the sales team for landing the Northfield deal 🎉 #wins",
+      "likes": "48",
+      "replies": "12",
+      "reposts": "6",
+      "time": "2h"
+    },
+    "servers": {
+      "title": "Acme Ltd",
+      "channels": [
+        "# announcements",
+        "# wins",
+        "# sales",
+        "# design",
+        "# random",
+        "🔊 Stand-up"
+      ]
+    },
+    "admin": {
+      "setting": "Sign people out after",
+      "from": "12 hours",
+      "to": "8 hours",
+      "saved": "Saved",
+      "updated": "Updated everywhere",
+      "places": [
+        "Keston ID",
+        "Keston Social",
+        "Keston Admin",
+        "Payroll",
+        "CRM"
+      ],
+      "users": "People",
+      "groups": "Groups",
+      "apps": "Apps",
+      "add": "Add people"
+    }
+  },
+  "home": {
+    "title": "Software that connects your organisation | The Keston Group",
+    "description": "One login, one place to manage it all, one place to talk. Keston ID, Admin and Social, built for UK small and medium businesses. Free to get started.",
+    "hero": {
+      "headline": "For organisations",
+      "title": "Everything your organisation runs on. Connected.",
+      "description": "One login for every app. One place to manage it all. One place your team actually talks. Built to work together from day one."
+    },
+    "products": {
+      "title": "Three apps. One organisation.",
+      "description": "Each one is good on its own. Together, they're better.",
+      "id": {
+        "name": "Keston ID",
+        "tagline": "One login. Every app.",
+        "text": "One password for Keston and the apps your team already uses. Offboarding is one click."
+      },
+      "admin": {
+        "name": "Keston Admin",
+        "tagline": "Easy admin, all in one place.",
+        "text": "People, groups, apps and settings. Change it once, and it updates everywhere."
+      },
+      "social": {
+        "name": "Keston Social for Orgs",
+        "tagline": "Your organisation's social hub.",
+        "text": "Chats, servers and a feed for celebrating wins. Less email, more getting on with it."
+      },
+      "more": "Find out more"
+    },
+    "together": {
+      "title": "Built to work together.",
+      "items": [
+        {
+          "title": "Join once",
+          "text": "Add someone in Keston Admin and they can sign in to everything they need, straight away."
+        },
+        {
+          "title": "Change once",
+          "text": "Update a setting once and every app follows. No hunting through ten admin panels."
+        },
+        {
+          "title": "Leave once",
+          "text": "Disable a leaver and they're out of everything. No forgotten accounts."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "What is The Keston Group?",
+        "a": "We make Keston ID, Keston Admin and Keston Social: software that gives your organisation one login, one place to manage it, and one place to talk."
+      },
+      {
+        "q": "Who is it for?",
+        "a": "Organisations of any size, and especially UK small and medium businesses that don't have a big IT team."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It's free to get started. Set up your organisation and invite your team."
+      },
+      {
+        "q": "Do I have to use all three?",
+        "a": "No. Each works on its own, but they're built to work together, so using them together saves the most time."
+      }
+    ],
+    "statement": "Three apps. Working as one."
+  },
+  "id": {
+    "title": "Keston ID: single sign-on (SSO) for UK businesses",
+    "description": "One login for Keston and the apps your team already uses. Passkeys, two-step sign-in and conditional access built in. Offboard in one click. Free to start.",
+    "hero": {
+      "headline": "Keston ID",
+      "title": "One login. Every app. Zero password chaos.",
+      "description": "Keston ID connects everything Keston, and the other apps your team already uses. One password, one sign-in, and nobody remembering hundreds of passwords ever again."
+    },
+    "chaos": {
+      "title": "Hundreds of passwords? Not any more.",
+      "description": "Sticky notes, shared spreadsheets, \"Password1\". Your team signs in once with Keston ID, and every app just opens."
+    },
+    "apps": {
+      "title": "Not just Keston. Your other apps too.",
+      "description": "Keston ID speaks SAML and OpenID Connect, the standards most business apps use. Connect your payroll, your CRM, your help desk, and sign in to all of them the same way."
+    },
+    "offboard": {
+      "title": "Offboarding? Click Disable. Done.",
+      "description": "When someone leaves, disable them in Keston Admin. They can't sign in to anything that uses Keston ID. No spreadsheet of accounts to chase, no logins left behind."
+    },
+    "teamIn": {
+      "title": "Keeping your team in. And everyone else out.",
+      "description": "Your people get in fast. Everyone else doesn't get in at all. Business keeps moving, without the login headaches."
+    },
+    "security": {
+      "title": "Security comes first. So you can relax.",
+      "description": "Keston ID is secure by default, so you're protected from day one without touching a setting. Passkeys and two-step sign-in are built in.",
+      "points": [
+        {
+          "title": "Passkeys",
+          "text": "Sign in with a fingerprint or face. Nothing to type, nothing to steal."
+        },
+        {
+          "title": "Two-step sign-in",
+          "text": "An authenticator app code on top of the password, for everyone or just the people who need it."
+        },
+        {
+          "title": "Conditional access",
+          "text": "Want finer control? Require a passkey for certain apps, two-step sign-in outside your network, or a shorter session for contractors."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "What is Keston ID?",
+        "a": "Keston ID is single sign-on for your organisation: one account and one password that signs your team in to Keston apps and the other business apps you connect."
+      },
+      {
+        "q": "Does it work with apps that aren't Keston's?",
+        "a": "Yes. Keston ID supports SAML and OpenID Connect, the standards most business apps use for single sign-on."
+      },
+      {
+        "q": "How do I offboard someone who leaves?",
+        "a": "Disable them in Keston Admin. They can no longer sign in to any app that uses Keston ID."
+      },
+      {
+        "q": "Does Keston ID support passkeys and two-step sign-in?",
+        "a": "Yes. People can sign in with a passkey, and you can turn on two-step sign-in with an authenticator app."
+      },
+      {
+        "q": "What is conditional access?",
+        "a": "Rules for how people sign in. For example: require a passkey for one app, require two-step sign-in outside your office network, or sign contractors out after 8 hours."
+      },
+      {
+        "q": "Is Keston ID a simpler alternative to Okta or Microsoft Entra ID?",
+        "a": "Keston ID covers what most small and medium businesses need from single sign-on (one login, passkeys, two-step sign-in, conditional access and quick offboarding) and it's free to get started."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It's free to get started."
+      }
+    ],
+    "story": [
+      "The problem",
+      "The fix",
+      "Someone leaves",
+      "Peace of mind"
+    ],
+    "statement": "No more password spreadsheets."
+  },
+  "admin": {
+    "title": "Keston Admin: manage users, apps and settings in one place",
+    "description": "Easy admin, all in one place. Add people, manage groups, connect apps and set policies once, and every app updates automatically. Free to get started.",
+    "hero": {
+      "headline": "Keston Admin",
+      "title": "Easy admin. All in one place.",
+      "description": "People, groups, apps, sign-in rules and settings for every app, in one console. Change it once, and it updates everywhere automatically."
+    },
+    "once": {
+      "title": "Change it once. It updates everywhere.",
+      "description": "Every Keston app, and apps that plug in, keeps its settings in Keston Admin. Change something once and every app follows. No logging in to ten different admin panels."
+    },
+    "people": {
+      "title": "Starters, movers and leavers, sorted.",
+      "description": "Add one person or a whole CSV of them. Put people in groups so they get the right apps. And when someone leaves, disable them in one click."
+    },
+    "features": {
+      "title": "Everything you need to run your organisation.",
+      "items": [
+        {
+          "title": "People and groups",
+          "text": "Add people one at a time or in bulk, and give groups access to the apps they need."
+        },
+        {
+          "title": "Apps",
+          "text": "Connect Keston apps and your own. Every app's settings live here."
+        },
+        {
+          "title": "Sign-in rules",
+          "text": "Password rules, two-step sign-in and conditional access, set once for everyone."
+        },
+        {
+          "title": "Your brand",
+          "text": "Your logo and colours on your sign-in pages, on your own domain."
+        },
+        {
+          "title": "Logs and alerts",
+          "text": "See who signed in and what changed, and get told about anything unusual."
+        },
+        {
+          "title": "Guests",
+          "text": "Let people from outside your organisation in, on your terms."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "What is Keston Admin?",
+        "a": "Keston Admin is where you manage your organisation: its people, groups, apps, sign-in rules and the settings for every Keston app."
+      },
+      {
+        "q": "What does \"change it once, and it updates everywhere\" mean?",
+        "a": "Apps keep their settings in Keston Admin rather than in their own admin pages, so a change you make once applies across every app that uses it."
+      },
+      {
+        "q": "Can I add lots of people at once?",
+        "a": "Yes. Add people one at a time, or import a CSV to add many at once."
+      },
+      {
+        "q": "Can I use my own logo and domain?",
+        "a": "Yes. Add your domains and branding, and your sign-in pages show your logo and colours."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It's free to get started."
+      }
+    ],
+    "story": [
+      "One change",
+      "Your people"
+    ]
+  },
+  "social": {
+    "title": "Keston Social for Orgs: your organisation's social hub",
+    "description": "Chats, servers and a feed for your whole organisation. Celebrate wins, build your team and swap endless email threads for clear conversations. Free to start.",
+    "hero": {
+      "headline": "Keston Social for Orgs",
+      "title": "Your organisation's social hub.",
+      "description": "Where your team talks, shares and celebrates. Chats, servers, a feed, videos and voice messages, all in one place your whole organisation can use."
+    },
+    "prefer": {
+      "title": "What would you prefer?",
+      "description": "A hundred-email thread nobody can follow, or one clear conversation everyone's already seen.",
+      "email": "This",
+      "chat": "Or this"
+    },
+    "celebrate": {
+      "title": "Celebrate the wins. Big and small.",
+      "description": "Share the deal, the launch, the birthday, the first week. Likes, reactions, replies and reposts let the whole organisation join in."
+    },
+    "servers": {
+      "title": "A space for every team.",
+      "description": "Servers and channels for teams, projects and interests, with voice messages, GIFs, {'@'}mentions and #hashtags. Your team finds what matters without digging through inboxes."
+    },
+    "features": {
+      "title": "Everything your team needs to stay close.",
+      "items": [
+        {
+          "title": "Chats",
+          "text": "One-to-one and group chats, with reactions, replies, pictures, GIFs and voice messages."
+        },
+        {
+          "title": "Servers",
+          "text": "Spaces for teams, projects and interests, each with its own channels."
+        },
+        {
+          "title": "A feed",
+          "text": "Posts with likes, reactions, replies and reposts. A home for news, wins and shout-outs."
+        },
+        {
+          "title": "Videos and Shorts",
+          "text": "Share updates, demos and behind-the-scenes, from long videos to quick Shorts."
+        },
+        {
+          "title": "Mentions and hashtags",
+          "text": "{'@'}mention the right person and #tag posts, so everything's easy to find."
+        },
+        {
+          "title": "Run by you",
+          "text": "Your organisation decides what's allowed, from Keston Admin."
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "What is Keston Social for Orgs?",
+        "a": "A social hub for your organisation: chats, servers and a feed where your team talks, shares updates and celebrates wins together."
+      },
+      {
+        "q": "How is it different from email?",
+        "a": "Conversations happen in chats and channels everyone can follow, instead of long email threads with replies, forwards and people missed off."
+      },
+      {
+        "q": "Can it help with team building?",
+        "a": "Yes. A feed for shout-outs and wins, servers for interests and teams, and videos and Shorts help people across the organisation get to know each other."
+      },
+      {
+        "q": "Who controls what people can do?",
+        "a": "Your organisation does, from Keston Admin."
+      },
+      {
+        "q": "Is it a simpler alternative to Slack, Microsoft Teams or Workplace?",
+        "a": "Keston Social brings chats, servers and a social feed together in one app, and signs in with Keston ID. It's free to get started."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It's free to get started."
+      }
+    ],
+    "story": [
+      "Celebrate",
+      "Your spaces"
+    ],
+    "statement": "Less email. More getting on with it."
+  },
+  "contact": {
+    "title": "Contact The Keston Group",
+    "description": "Email or phone The Keston Group about Keston ID, Keston Admin or Keston Social.",
+    "hero": {
+      "title": "Talk to us.",
+      "description": "Questions about Keston ID, Keston Admin or Keston Social? Setting up your organisation? We're happy to help."
+    },
+    "email": "Email",
+    "phone": "Phone",
+    "statusLine": "If something looks broken, check our {link} first.",
+    "status": "service status"
+  },
+  "legal": {
+    "privacy": "Privacy Policy | The Keston Group",
+    "privacyDescription": "How The Keston Group handles personal information.",
+    "terms": "Terms & Conditions | The Keston Group",
+    "termsDescription": "The terms for using The Keston Group's apps and websites."
+  },
+  "about": {
+    "title": "About The Keston Group | Software that works together",
+    "description": "The Keston Group makes Keston ID, Keston Admin and Keston Social: apps for organisations that are built to work together.",
+    "hero": {
+      "headline": "About us",
+      "title": "Software that works together.",
+      "description": "We're The Keston Group. We make apps for organisations that are built to work together from day one, so your team spends less time on logins, settings and long email threads, and more time on the work."
+    },
+    "what": {
+      "title": "What we make",
+      "description": "Keston ID for signing in, Keston Admin for running it all, and Keston Social for talking to each other. Each one is good on its own. Together, they're better, and there's more on the way."
+    },
+    "how": {
+      "title": "How we build",
+      "items": [
+        {
+          "title": "Together by design",
+          "text": "Every app signs in with Keston ID and is set up in Keston Admin. Change something once and it updates everywhere."
+        },
+        {
+          "title": "Simple first",
+          "text": "Bold, clear and quick to learn, so nobody needs a manual to get going."
+        },
+        {
+          "title": "Free to get started",
+          "text": "Set up your organisation in minutes, at no cost."
+        }
+      ]
+    }
+  }
+}
