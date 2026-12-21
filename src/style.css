@@ -185,3 +185,10 @@ html[data-app] main > :first-child {
     @keyframes spin { to { rotate: 180deg; scale: 1.4; } }
   }
 }
+
+/* On phones, each story chapter is a stop your swipe settles on (on a mouse
+   or trackpad, lib/smooth.ts moves a chapter at a time instead). */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:has(.chapter) { scroll-snap-type: y proximity; }
+  .chapter { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 3rem; }
+}
