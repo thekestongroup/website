@@ -117,6 +117,7 @@ html[data-app] main > :first-child {
   .kw-load { animation: word-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
   .hero-media { animation: swing-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
 }
+@keyframes word-drop { from { transform: translateY(-115%) rotate(-10deg); filter: blur(6px); opacity: 0; } 75% { transform: translateY(6%) rotate(1deg); } }
 @keyframes word-up { from { transform: translateY(110%) rotate(8deg); filter: blur(8px); opacity: 0; } }
 @keyframes swing-in { from { transform: perspective(1400px) rotateY(-28deg) translateX(12%) scale(0.85); opacity: 0; filter: blur(10px); } }
 
@@ -130,18 +131,33 @@ html[data-app] main > :first-child {
     /* Story chapters (StoryChapter.vue): the words rise and the mockup tips
        up as a chapter slides in; the chapter beneath sinks back. Each one's
        timeline is set on the element itself. */
-    .chapter-words { animation: words-in linear both; animation-range: cover 5vh cover 85vh; }
-    @keyframes words-in { from { transform: translateY(8rem); opacity: 0; } }
-    .chapter-media { transform-origin: 50% 100%; animation: media-in linear both; animation-range: cover 15vh cover 95vh; }
-    @keyframes media-in { from { transform: perspective(1400px) rotateX(28deg) translateY(10rem) scale(0.8); opacity: 0; } }
     .chapter-sink { transform-origin: 50% 0%; animation: sink-back linear both; animation-range: cover 0vh cover calc(100vh - 3rem); }
     @keyframes sink-back { to { transform: perspective(1200px) rotateX(14deg) scale(0.82); opacity: 0.4; filter: blur(4px) brightness(0.6); } }
 
-    /* Chapter titles' words, each a beat after the last. */
-    .kw-scroll { animation: word-up linear both; animation-range: cover calc(8vh + var(--i) * 4vh) cover calc(40vh + var(--i) * 4vh); }
-    /* The page's colour wipes off a chapter as it arrives, like a cut. */
-    .chapter-wipe { transform-origin: 50% 0%; animation: wipe linear both; animation-range: cover 10vh cover 75vh; }
-    @keyframes wipe { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    /* As a chapter slides in, everything falls into place: the picture drops
+       in tilted, overshoots and settles; the rows inside it tumble in one by
+       one from alternating sides; the label and words land after. All on the
+       chapter's own timeline (--tl, set in StoryChapter.vue). */
+    .chapter-media { transform-origin: 50% 0%; animation: drop-in linear both; animation-timeline: var(--tl); animation-range: cover 5vh cover 85vh; }
+    @keyframes drop-in {
+      0% { transform: translateY(-45vh) rotate(-9deg) scale(1.12); opacity: 0; }
+      35% { opacity: 1; }
+      72% { transform: translateY(2.5%) rotate(1.5deg) scale(0.98); }
+      100% { transform: none; }
+    }
+    .chapter-media li { animation: tumble linear both; animation-timeline: var(--tl); animation-range: cover calc(40vh + var(--k, 0) * 6vh) cover calc(70vh + var(--k, 0) * 6vh); }
+    .chapter-media li:nth-child(even) { animation-name: tumble-right; }
+    .chapter-media li:nth-child(2) { --k: 1; } .chapter-media li:nth-child(3) { --k: 2; } .chapter-media li:nth-child(4) { --k: 3; }
+    .chapter-media li:nth-child(5) { --k: 4; } .chapter-media li:nth-child(6) { --k: 5; }
+    @keyframes tumble { from { transform: translate(-3rem, -2.5rem) rotate(-7deg); opacity: 0; } 75% { transform: translate(0.3rem, 0.2rem) rotate(1deg); } }
+    @keyframes tumble-right { from { transform: translate(3rem, -2.5rem) rotate(7deg); opacity: 0; } 75% { transform: translate(-0.3rem, 0.2rem) rotate(-1deg); } }
+    .chapter-label { animation: label-in linear both; animation-timeline: var(--tl); animation-range: cover 15vh cover 50vh; }
+    @keyframes label-in { from { transform: translateY(-2.5rem) rotate(-3deg); opacity: 0; } }
+    .chapter-desc { animation: desc-in linear both; animation-timeline: var(--tl); animation-range: cover 45vh cover 85vh; }
+    @keyframes desc-in { from { transform: translateY(1.5rem); opacity: 0; filter: blur(6px); } }
+
+
+    .kw-scroll { animation: word-drop linear both; animation-range: cover calc(8vh + var(--i) * 4vh) cover calc(40vh + var(--i) * 4vh); }
     /* A slow camera push on the picture while you read. */
     .chapter-camera { animation: camera linear both; animation-range: cover 90vh cover 190vh; }
     @keyframes camera { from { transform: scale(1); } to { transform: scale(1.1) translateY(-3%) rotate(-1.5deg); } }
@@ -186,9 +202,3 @@ html[data-app] main > :first-child {
   }
 }
 
-/* On phones, each story chapter is a stop your swipe settles on (on a mouse
-   or trackpad, lib/smooth.ts moves a chapter at a time instead). */
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html:has(.chapter) { scroll-snap-type: y proximity; }
-  .chapter { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 3rem; }
-}
