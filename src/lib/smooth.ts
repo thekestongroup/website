@@ -11,6 +11,7 @@ import { reducedMotion } from './motion'
 
 const HEADER = 48 // the sticky header, which a pinned chapter sits under
 const GAP = 200 // ms without scrolling that makes the next scroll a new move
+const HOLD = 500 // ms a chapter stays put after a move before scrolling that never paused moves on
 
 export function smoothScroll() {
   if (reducedMotion()) return
@@ -42,7 +43,9 @@ export function smoothScroll() {
       const inStory = y >= first - 2 && y <= end + 2
       const arriving = (down && y < first && y + deltaY * 2 > first - vh * 0.5) || (!down && y > end && y - Math.abs(deltaY) * 2 < end + vh * 0.5)
       if (!inStory && !arriving) return true
-      if (now < busyUntil || !fresh || Math.abs(deltaY) < 2) return false
+      // A new scroll, or one that has carried on past the hold, moves; running
+      // into the story always does.
+      if (now < busyUntil || Math.abs(deltaY) < 2 || !(fresh || arriving || now > busyUntil + HOLD)) return false
       let target: number
       if (arriving) target = down ? first : end
       else if (down) target = pins.find((p) => p > y + 2) ?? end + vh // after the last: on into the page
