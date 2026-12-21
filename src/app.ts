@@ -7,12 +7,13 @@ import { uiMessages } from '@thekestongroup/ui'
 import SiteLayout from './components/SiteLayout.vue'
 import en from './locales/en.json'
 
-export function createPageApp(page: Component) {
+/** `app`: the Keston app the page is about (id, admin, social), for its colour. */
+export function createPageApp(page: Component, app?: string) {
   const i18n = createI18n({
     legacy: false,
     locale: 'en',
     fallbackLocale: 'en',
     messages: { en: { ...(uiMessages as Record<string, Record<string, unknown>>).en, ...en } },
   })
-  return createSSRApp({ render: () => h(SiteLayout, null, { default: () => h(page) }) }).use(i18n)
+  return createSSRApp({ render: () => h(SiteLayout, { app }, { default: () => h(page) }) }).use(i18n)
 }

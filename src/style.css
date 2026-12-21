@@ -30,3 +30,96 @@
   .float { animation: float 6s ease-in-out infinite; }
   .float-slow { animation: float 8s ease-in-out infinite; }
 }
+
+/* Each app's page takes on that app's colour (its icon's): the accent, a
+   tint through the page, and a glow behind the top. <html data-app> is set
+   when a page is built, and while someone hovers a product in the header
+   (SiteLayout), so the whole site shifts to that app's colour. */
+html[data-app='id'] {
+  --app: #2448ff;
+  --app-fg: light-dark(#1532c8, #8fa3ff);
+}
+html[data-app='admin'] {
+  --app: #6b3fe0;
+  --app-fg: light-dark(#4a23b0, #b9a3f5);
+}
+html[data-app='social'] {
+  --app: #d9531e;
+  --app-fg: light-dark(#a8380b, #f59a6b);
+}
+html[data-app] {
+  --color-accent: var(--app);
+  --color-accent-contrast: #ffffff;
+  --color-accent-fg: var(--app-fg);
+  --color-focus: var(--app-fg);
+  --color-background: color-mix(in oklab, var(--app) 7%, light-dark(oklch(97% 0 0), oklch(14.5% 0 0)));
+  --color-surface: color-mix(in oklab, var(--app) 4%, light-dark(#ffffff, oklch(20.5% 0 0)));
+  --color-surface-base: var(--color-surface);
+  --color-surface-elevated: var(--color-surface);
+  --color-surface-raised: color-mix(in oklab, var(--app) 5%, light-dark(#ffffff, oklch(26.9% 0 0)));
+}
+html[data-app] main > :first-child {
+  background-image: radial-gradient(60rem 30rem at 75% 0%, color-mix(in oklab, var(--app) 28%, transparent), transparent 70%);
+}
+
+/* The header's products: hovered, or the page you're on, each lights up in
+   its own app's colour. */
+.nav-app[data-for='id'] { --item: #2448ff; --item-fg: light-dark(#1532c8, #8fa3ff); }
+.nav-app[data-for='admin'] { --item: #6b3fe0; --item-fg: light-dark(#4a23b0, #b9a3f5); }
+.nav-app[data-for='social'] { --item: #d9531e; --item-fg: light-dark(#a8380b, #f59a6b); }
+.nav-app[data-for] { transition: background-color 0.25s ease, color 0.25s ease; }
+.nav-app[data-for]:hover,
+.nav-app[data-for]:focus-visible,
+.nav-app[data-for][aria-current='page'] {
+  background-color: color-mix(in oklab, var(--item) 20%, transparent);
+  color: var(--item-fg);
+}
+
+/* Moving between pages animates (where the browser supports it): the header
+   stays put while the old page sinks away and the new one, in its own
+   app's colour, rises into place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out 0.35s cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-2rem) scale(0.98); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(3rem) scale(0.98); } }
+}
+
+/* Movement tied to scrolling (where the browser supports it, and never for
+   people who've asked for less motion): things tilt up, drift in and pop as
+   they cross the screen, the top of the page sinks away behind what comes
+   next, and the home page's cards fly apart. All on `transform`, so it adds
+   to the slide-ins (`translate`) and floating rather than fighting them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    main > :first-child { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    @keyframes sink { to { transform: translateY(25vh) scale(0.94); opacity: 0.25; } }
+
+    .scroll-tilt { transform-origin: 50% 100%; animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes tilt { from { transform: perspective(1400px) rotateX(24deg) scale(0.82); } to { transform: none; } }
+
+    .scroll-drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes drift { from { transform: translateX(var(--drift, -4rem)); } to { transform: none; } }
+
+    .scroll-pop { animation: pop linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes pop { from { transform: scale(0.85) rotate(-2deg); } to { transform: none; } }
+
+    .scroll-zoom { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes zoom { from { transform: scale(0.8); opacity: 0.2; } to { transform: none; opacity: 1; } }
+
+    .scroll-from { animation: from-side linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes from-side { from { transform: translateX(var(--from)) rotate(var(--turn)); } to { transform: none; } }
+
+    .para { animation-name: float, fly; animation-duration: 6s, auto; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, 1; animation-fill-mode: none, both; animation-timeline: auto, scroll(root); animation-range: normal, 0 80vh; }
+    .float-slow.para { animation-duration: 8s, auto; }
+    @keyframes fly { to { transform: translateY(calc(var(--speed) * -1)) rotate(-6deg); } }
+
+    .spin-in { animation: spin linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    @keyframes spin { to { rotate: 180deg; scale: 1.4; } }
+  }
+}

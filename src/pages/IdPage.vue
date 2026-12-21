@@ -39,7 +39,7 @@ const icons = [Fingerprint, ShieldCheck, SlidersHorizontal]
     <template #text><div class="mt-4"><GetStarted size="md" /></div></template>
   </Feature>
 
-  <PageSection padding="lg" align="center" :title="t('id.teamIn.title')" :description="t('id.teamIn.description')" :ui="{ title: 'text-4xl sm:text-5xl' }" />
+  <PageSection class="scroll-zoom" padding="lg" align="center" :title="t('id.teamIn.title')" :description="t('id.teamIn.description')" :ui="{ title: 'text-4xl sm:text-5xl' }" />
 
   <Feature :title="t('id.security.title')" :description="t('id.security.description')" background="surface" flip>
     <Policies />

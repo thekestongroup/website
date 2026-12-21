@@ -9,7 +9,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <PageSection padding="lg" align="center" :ui="{ title: 'text-4xl sm:text-5xl' }" :title="t('site.cta.title')" :description="t('site.cta.description')">
+  <PageSection class="scroll-zoom" padding="lg" align="center" :ui="{ title: 'text-4xl sm:text-5xl' }" :title="t('site.cta.title')" :description="t('site.cta.description')">
     <div v-reveal class="flex justify-center">
       <GetStarted center />
     </div>

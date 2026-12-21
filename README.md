@@ -1,6 +1,6 @@
 # thekestongroup.com
 
-The Keston Group website, built with Keston UI (Vite + Vue). One real HTML file per page (Home, Keston ID, Keston Admin, Keston Social for Organisations, Contact, Privacy, Terms), deployed to GitHub Pages.
+The Keston Group website, built with Keston UI (Vite + Vue). One real HTML file per page (Home, Keston ID, Keston Admin, Keston Social for Orgs, Contact, Privacy, Terms), deployed to GitHub Pages.
 
 ```sh
 pnpm install

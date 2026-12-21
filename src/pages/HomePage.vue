@@ -30,7 +30,7 @@ const togetherIcons = [LogIn, Settings2, LogOut]
     <ul class="grid gap-6 md:grid-cols-3">
       <li v-for="(p, i) in products" :key="p.key" v-reveal="i">
         <a :href="p.href" class="group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-focus">
-          <Card class="h-full transition group-hover:-translate-y-1 group-hover:shadow-xl">
+          <Card class="scroll-pop h-full transition group-hover:-translate-y-1 group-hover:shadow-xl">
             <div class="flex h-full flex-col gap-3">
               <component :is="p.icon" class="size-10 text-accent-fg" aria-hidden="true" />
               <h3 class="text-xl font-bold">{{ t(`home.products.${p.key}.name`) }}</h3>
@@ -46,7 +46,7 @@ const togetherIcons = [LogIn, Settings2, LogOut]
 
   <PageSection :title="t('home.together.title')" padding="lg" width="wide" :ui="{ title: 'text-4xl' }">
     <ol class="grid gap-8 md:grid-cols-3">
-      <li v-for="(i, n) in together" :key="n" v-reveal="n" class="flex flex-col gap-3">
+      <li v-for="(i, n) in together" :key="n" v-reveal="n" class="scroll-pop flex flex-col gap-3">
         <span class="flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-contrast"><component :is="togetherIcons[n]" class="size-7" aria-hidden="true" /></span>
         <h3 class="text-2xl font-bold">{{ i.title }}</h3>
         <p class="text-lg text-ink/65">{{ i.text }}</p>

@@ -18,21 +18,24 @@ export interface PageInfo {
   description: string
   /** Share picture, in public/og/. */
   image: string
+  /** The Keston app it's about, which gives the page that app's colour (style.css). */
+  app?: 'id' | 'admin' | 'social'
   /** What it is, for search engines: a product (its name) or the organisation. */
   product?: string
 }
 
 export const pages: Record<string, PageInfo> = {
   home: { component: HomePage, path: '/', title: 'home.title', description: 'home.description', image: 'home.png' },
-  id: { component: IdPage, path: '/id/', title: 'id.title', description: 'id.description', image: 'id.png', product: 'Keston ID' },
-  admin: { component: AdminPage, path: '/admin/', title: 'admin.title', description: 'admin.description', image: 'admin.png', product: 'Keston Admin' },
+  id: { component: IdPage, path: '/id/', title: 'id.title', description: 'id.description', image: 'id.png', app: 'id', product: 'Keston ID' },
+  admin: { component: AdminPage, path: '/admin/', title: 'admin.title', description: 'admin.description', image: 'admin.png', app: 'admin', product: 'Keston Admin' },
   'social/organisations': {
     component: SocialOrgPage,
     path: '/social/organisations/',
     title: 'social.title',
     description: 'social.description',
     image: 'social.png',
-    product: 'Keston Social for Organisations',
+    app: 'social',
+    product: 'Keston Social for Orgs',
   },
   contact: { component: ContactPage, path: '/contact/', title: 'contact.title', description: 'contact.description', image: 'home.png' },
   privacy: { component: PrivacyPage, path: '/privacy/', title: 'legal.privacy', description: 'legal.privacyDescription', image: 'home.png' },

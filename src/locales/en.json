@@ -3,9 +3,9 @@
     "name": "The Keston Group",
     "nav": {
       "label": "Main",
-      "id": "Keston ID",
-      "admin": "Keston Admin",
-      "social": "Keston Social",
+      "id": "ID",
+      "admin": "Admin",
+      "social": "Social",
       "contact": "Contact",
       "menu": "Menu",
       "close": "Close menu"
@@ -194,7 +194,7 @@
         "text": "People, groups, apps and settings. Change it once, and it updates everywhere."
       },
       "social": {
-        "name": "Keston Social for Organisations",
+        "name": "Keston Social for Orgs",
         "tagline": "Your organisation's social hub.",
         "text": "Chats, servers and a feed for celebrating wins. Less email, more getting on with it."
       },
@@ -378,10 +378,10 @@
     ]
   },
   "social": {
-    "title": "Keston Social for Organisations: your organisation's social hub",
+    "title": "Keston Social for Orgs: your organisation's social hub",
     "description": "Chats, servers and a feed for your whole organisation. Celebrate wins, build your team and swap endless email threads for clear conversations. Free to get started.",
     "hero": {
-      "headline": "Keston Social for Organisations",
+      "headline": "Keston Social for Orgs",
       "title": "Your organisation's social hub.",
       "description": "Where your team talks, shares and celebrates. Chats, servers, a feed, videos and voice messages, all in one place your whole organisation can use."
     },
@@ -430,7 +430,7 @@
     },
     "faq": [
       {
-        "q": "What is Keston Social for Organisations?",
+        "q": "What is Keston Social for Orgs?",
         "a": "A social hub for your organisation: chats, servers and a feed where your team talks, shares updates and celebrates wins together."
       },
       {

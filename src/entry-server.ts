@@ -8,8 +8,11 @@ import en from './locales/en.json'
 
 export const names = Object.keys(pages)
 
+/** The page's app, for <html data-app>. */
+export const appOf = (name: string) => pages[name]!.app
+
 export async function render(name: string): Promise<string> {
-  return renderToString(createPageApp(pages[name]!.component))
+  return renderToString(createPageApp(pages[name]!.component, pages[name]!.app))
 }
 
 const words = (key: string) => key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown>)?.[k], en) as string

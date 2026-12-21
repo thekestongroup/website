@@ -15,6 +15,8 @@ for (const name of server.names as string[]) {
   const file = resolve(root, 'dist', name === 'home' ? '' : name, 'index.html')
   let html = readFileSync(file, 'utf8')
   for (const mark of ['<div id="app"></div>', '<!--head-->']) if (!html.includes(mark)) throw new Error(`${file}: no ${mark}`)
+  const app = server.appOf(name)
+  if (app) html = html.replace('<html lang="en-GB"', `<html lang="en-GB" data-app="${app}"`)
   html = html.replace('<!--head-->', server.head(name)).replace('<div id="app"></div>', `<div id="app">${await server.render(name)}</div>`)
   writeFileSync(file, html)
   console.log(`prerendered ${name}`)

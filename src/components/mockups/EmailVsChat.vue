@@ -46,7 +46,7 @@ const shown = computed(() => subjects.value.slice(0, emails.value).map((s, i) =>
 
 <template>
   <div ref="root" class="grid gap-6 md:grid-cols-2">
-    <div class="flex flex-col gap-3">
+    <div class="scroll-from [--from:-6rem] [--turn:-4deg] flex flex-col gap-3">
       <p class="text-center text-lg font-bold text-ink/65">{{ emailLabel }}</p>
       <MockFrame :title="t('mock.email.inbox')">
         <div class="mb-3 flex items-center gap-2">
@@ -62,7 +62,7 @@ const shown = computed(() => subjects.value.slice(0, emails.value).map((s, i) =>
         </TransitionGroup>
       </MockFrame>
     </div>
-    <div class="flex flex-col gap-3">
+    <div class="scroll-from [--from:6rem] [--turn:4deg] flex flex-col gap-3">
       <p class="text-center text-lg font-bold text-ink/65">{{ chatLabel }}</p>
       <MockFrame :title="t('mock.chat.channel')">
         <TransitionGroup tag="ul" class="flex h-[19.75rem] flex-col justify-end gap-3" enter-from-class="translate-y-4 opacity-0" enter-active-class="transition duration-300">

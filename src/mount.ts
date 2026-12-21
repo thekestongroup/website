@@ -7,5 +7,6 @@ import './style.css'
 export function mountPage(page: Component) {
   // Light, dark or the device's setting: the person's saved choice (Footer).
   initTheme()
-  createPageApp(page).mount('#app')
+  // The page's app, set on <html> when it was built (scripts/prerender.ts).
+  createPageApp(page, document.documentElement.dataset.app).mount('#app')
 }
