@@ -11,14 +11,10 @@ import Faq from '../components/Faq.vue'
 import GetStarted from '../components/GetStarted.vue'
 import ScrollCue from '../components/ScrollCue.vue'
 import HeroCluster from '../components/mockups/HeroCluster.vue'
+import { products } from '../lib/links'
 import { vReveal } from '../lib/motion'
 
 const { t, tm, rt } = useI18n()
-const products = [
-  { key: 'id', href: '/id/' },
-  { key: 'admin', href: '/admin/' },
-  { key: 'social', href: '/social/organisations/' },
-]
 // Where the pointer is on a card, for its glow.
 function spot(e: PointerEvent) {
   const el = e.currentTarget as HTMLElement

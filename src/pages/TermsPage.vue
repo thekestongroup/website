@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { Link, PageSection, Prose } from '@thekestongroup/ui'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm, rt } = useI18n()
+const social = computed(() => (tm('legal.socialTerms.items') as unknown[]).map((i) => rt(i as never)))
 </script>
 
 <template>
   <PageSection width="narrow" as="div">
     <Prose>
       <h1>Terms &amp; Conditions</h1>
-      <p>Last updated 24 November 2026.</p>
-      <p>These terms apply to your use of the apps and websites run by The Keston Group (“Keston”, “we”), including Keston ID, Keston Admin and Keston Utilities. By using them you agree to these terms. <strong>Where your organisation has an agreement with us, that agreement applies first</strong>, and these terms apply to anything it does not cover. If you accept these terms on behalf of an organisation, you confirm you may bind it.</p>
+      <p>{{ t('legal.updated') }}</p>
+      <p>These terms apply to your use of the apps and websites run by The Keston Group (“Keston”, “we”), including Keston ID, Keston Admin, Keston Social and Keston Utilities. By using them you agree to these terms. <strong>Where your organisation has an agreement with us, that agreement applies first</strong>, and these terms apply to anything it does not cover. If you accept these terms on behalf of an organisation, you confirm you may bind it.</p>
       <h2>Organisation accounts</h2>
       <p>An organisation account is managed by the organisation’s administrators, who can create, change, suspend and remove its members’ accounts and see their activity in the account. If you use an account provided by an organisation, the organisation’s rules also apply to you, and it may end your access.</p>
       <h2>Your account</h2>
@@ -19,6 +24,10 @@ import { Link, PageSection, Prose } from '@thekestongroup/ui'
       <li>Do not copy, resell or reverse engineer our services except where the law allows.</li>
       </ul>
       <p>We may suspend or close an account that breaks these terms or puts others at risk.</p>
+      <h2>{{ t('legal.socialTerms.title') }}</h2>
+      <ul>
+      <li v-for="(s, i) in social" :key="i">{{ s }}</li>
+      </ul>
       <h2>Keston Utilities</h2>
       <p>The tools at utilities.keston.co are provided free and “as is”. They run in your browser on your own data. Check their output before relying on it (for example printed codes, generated passwords or edited PDFs) and keep your own backups.</p>
       <h2>Availability</h2>

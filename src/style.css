@@ -106,9 +106,13 @@ html[data-app] main > :first-child {
 .chapter:last-child { height: calc(100dvh - 3rem + 40vh); }
 .chapter + .chapter { margin-top: calc(-1 * (100dvh - 3rem)); }
 
-/* Statements (Statement.vue) hold the screen for a couple of screens of
-   scrolling. */
-.statement { height: 230vh; }
+/* Statements (Statement.vue) hold still for half a screen of scrolling. With
+   less motion there's nothing to hold still for: just the words. */
+.statement { height: 150vh; }
+@media (prefers-reduced-motion: reduce) {
+  .statement { height: auto; }
+  .statement > div { position: static; height: auto; padding-block: 8rem; }
+}
 .kw-clip { display: inline-block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: bottom; }
 
 /* Played once as a page opens: the headline's words slam up in turn and the
