@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { Link, PageSection, Prose } from '@thekestongroup/ui'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm, rt } = useI18n()
+const social = computed(() => (tm('legal.socialPrivacy.items') as unknown[]).map((i) => rt(i as never)))
 </script>
 
 <template>
   <PageSection width="narrow" as="div">
     <Prose>
       <h1>Privacy Policy</h1>
-      <p>Last updated 24 November 2026.</p>
+      <p>{{ t('legal.updated') }}</p>
       <p>This policy explains what personal information The Keston Group (“Keston”, “we”) collects when you use our apps and websites, why, and your rights. If you have a question, email <Link href="mailto:support@thekestongroup.com">support@thekestongroup.com</Link>.</p>
       <h2>Organisations and individuals</h2>
       <p><strong>If you use Keston through an organisation</strong> (for example an account created or managed by your employer, college or another organisation), that organisation decides what information is held about you and why. It is the controller of that information and Keston is its processor, acting on its written instructions under our agreement with it. Contact your organisation first about your information; we will help it respond. Your organisation’s administrators can see and manage the information in its accounts.</p>
@@ -15,8 +20,13 @@ import { Link, PageSection, Prose } from '@thekestongroup/ui'
       <ul>
       <li><strong>Account information:</strong> your name, email address, and sign-in details (passwords are stored only as secure hashes, never in plain text).</li>
       <li><strong>Organisation information:</strong> the organisation you belong to and your role or permissions.</li>
+      <li><strong>{{ t('legal.socialPrivacy.collectLabel') }}</strong> {{ t('legal.socialPrivacy.collect') }}</li>
       <li><strong>Security and service records:</strong> sign-in and activity logs (for example time, IP address and browser type) used to keep accounts safe, investigate problems and keep the service running.</li>
       <li><strong>Messages to us:</strong> anything you send when you contact support.</li>
+      </ul>
+      <h2>{{ t('legal.socialPrivacy.title') }}</h2>
+      <ul>
+      <li v-for="(s, i) in social" :key="i">{{ s }}</li>
       </ul>
       <h2>Keston Utilities</h2>
       <p>The tools at utilities.keston.co run entirely in your browser. The files, text and passwords you use never leave your device and we do not receive them. If you choose to save default options, they are stored in a cookie on your device.</p>

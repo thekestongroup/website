@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown } from '@lucide/vue'
 import { AppLauncher, Button, kestonApps, Drawer, Footer, Header, Link, Popover } from '@thekestongroup/ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CONTACT, GET_STARTED } from '../lib/links'
+import { CONTACT, GET_STARTED, products } from '../lib/links'
 
 const { t } = useI18n()
 const menu = ref(false)
@@ -14,13 +14,9 @@ const menu = ref(false)
 // colours it in its app's colour; its page takes that colour throughout
 // (`data-app` and `.nav-app` in style.css), and the move there animates.
 const props = defineProps<{ app?: string }>()
-// Our apps (the header's dropdown, and the phone menu): add new apps here,
-// with their icon in public/apps/ and their colour in style.css (.nav-app).
-const apps = computed(() => [
-  { app: 'id', name: t('home.products.id.name'), tagline: t('home.products.id.tagline'), href: '/id/' },
-  { app: 'admin', name: t('home.products.admin.name'), tagline: t('home.products.admin.tagline'), href: '/admin/' },
-  { app: 'social', name: t('home.products.social.name'), tagline: t('home.products.social.tagline'), href: '/social/organisations/' },
-])
+// Our apps (the header's dropdown, and the phone menu): add new apps to
+// lib/links.ts, with their icon in public/apps/ and their colour in style.css (.nav-app).
+const apps = computed(() => products.map((p) => ({ app: p.key, name: t(`home.products.${p.key}.name`), tagline: t(`home.products.${p.key}.tagline`), href: p.href })))
 // The app launcher (the grid button): the apps the site is about, plus
 // Keston Utilities.
 const launcherApps = computed(() => [
@@ -42,6 +38,8 @@ const footer = computed(() => ({
   version: __APP_VERSION__,
   build: __APP_BUILD__ || undefined,
   links: [
+    // The products, on every page (the header's menu isn't in the page until opened).
+    ...apps.value.map((a) => ({ label: a.name, href: a.href, newTab: false })),
     { label: t('site.footer.about'), href: '/about/', newTab: false },
     { label: t('site.footer.contact'), href: CONTACT, newTab: false },
     { label: t('site.footer.privacy'), href: '/privacy/', newTab: false },

@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
+import WorksWith from '../components/WorksWith.vue'
 import Faq from '../components/Faq.vue'
 import GetStarted from '../components/GetStarted.vue'
 import ScrollCue from '../components/ScrollCue.vue'
@@ -68,6 +69,7 @@ const icons = [Fingerprint, ShieldCheck, SlidersHorizontal]
     <div class="flex justify-center"><GetStarted center /></div>
   </PageSection>
 
+  <WorksWith app="id" />
   <Faq key-path="id.faq" />
   <CtaSection />
 </template>

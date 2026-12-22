@@ -29,7 +29,8 @@
       "description": "Set up your organisation in minutes. It's free to get started."
     },
     "faq": "Good to know",
-    "scrollCue": "Scroll to see how it works"
+    "scrollCue": "Scroll to see how it works",
+    "worksWith": "Works with"
   },
   "mock": {
     "people": {
@@ -77,7 +78,7 @@
       "active": "Active",
       "disable": "Disable",
       "disabled": "Disabled",
-      "result": "Dan can't sign in to anything. Done."
+      "result": "Dan can't sign in with Keston ID. Done."
     },
     "policy": {
       "title": "Conditional access",
@@ -164,9 +165,7 @@
       "places": [
         "Keston ID",
         "Keston Social",
-        "Keston Admin",
-        "Payroll",
-        "CRM"
+        "Keston Admin"
       ],
       "users": "People",
       "groups": "Groups",
@@ -211,11 +210,11 @@
         },
         {
           "title": "Change once",
-          "text": "Update a setting once and every app follows. No hunting through ten admin panels."
+          "text": "Update a setting once and every Keston app follows. No hunting through ten admin panels."
         },
         {
           "title": "Leave once",
-          "text": "Disable a leaver and they're out of everything. No forgotten accounts."
+          "text": "Disable a leaver and they can't sign in to anything that uses Keston ID. One click, not ten."
         }
       ]
     },
@@ -257,7 +256,7 @@
     },
     "offboard": {
       "title": "Offboarding? Click Disable. Done.",
-      "description": "When someone leaves, disable them in Keston Admin. They can't sign in to anything that uses Keston ID. No spreadsheet of accounts to chase, no logins left behind."
+      "description": "When someone leaves, disable them in Keston Admin. They can't sign in to anything that uses Keston ID. No spreadsheet of accounts to chase."
     },
     "teamIn": {
       "title": "Keeping your team in. And everyone else out.",
@@ -321,15 +320,15 @@
   },
   "admin": {
     "title": "Keston Admin: manage users, apps and settings in one place",
-    "description": "Easy admin, all in one place. Add people, manage groups, connect apps and set policies once, and every app updates automatically. Free to get started.",
+    "description": "Easy admin, all in one place. Add people, manage groups, connect apps and set policies once, and every Keston app updates. Free to get started.",
     "hero": {
       "headline": "Keston Admin",
       "title": "Easy admin. All in one place.",
-      "description": "People, groups, apps, sign-in rules and settings for every app, in one console. Change it once, and it updates everywhere automatically."
+      "description": "People, groups, apps, sign-in rules and settings for every Keston app, in one console. Change it once, and it updates everywhere automatically."
     },
     "once": {
       "title": "Change it once. It updates everywhere.",
-      "description": "Every Keston app, and apps that plug in, keeps its settings in Keston Admin. Change something once and every app follows. No logging in to ten different admin panels."
+      "description": "Every Keston app, and apps built to plug in, keeps its settings in Keston Admin. Change something once and they all follow. No logging in to ten different admin panels."
     },
     "people": {
       "title": "Starters, movers and leavers, sorted.",
@@ -344,7 +343,7 @@
         },
         {
           "title": "Apps",
-          "text": "Connect Keston apps and your own. Every app's settings live here."
+          "text": "Connect Keston apps and your own. Every Keston app's settings live here."
         },
         {
           "title": "Sign-in rules",
@@ -490,7 +489,29 @@
     "privacy": "Privacy Policy | The Keston Group",
     "privacyDescription": "How The Keston Group handles personal information.",
     "terms": "Terms & Conditions | The Keston Group",
-    "termsDescription": "The terms for using The Keston Group's apps and websites."
+    "termsDescription": "The terms for using The Keston Group's apps and websites.",
+    "updated": "Last updated 22 December 2026.",
+    "socialPrivacy": {
+      "collectLabel": "Keston Social:",
+      "collect": "the messages, posts, videos, voice messages, pictures and files you share; your reactions, follows, blocks and the servers and chats you are in; and when you were last active and what you have read or listened to.",
+      "title": "Keston Social",
+      "items": [
+        "Messages can be seen by the people in that chat or server. Posts can be seen by people in your organisation, and by people outside it if you make them public.",
+        "Other people may see when you were last active and whether you have read a message. If you use Keston as an individual you can change this in your settings; otherwise your organisation decides.",
+        "When you delete a message or post, other people can no longer see it, but we may still hold a copy. To ask for it to be erased, contact your organisation, or email us if you use Keston as an individual.",
+        "If you search for GIFs, your browser connects directly to GIPHY, which receives your search and your IP address and handles them under its own privacy policy.",
+        "If you share a link, our servers visit that page to make a preview. If you turn on notifications, they are delivered through your browser or device maker’s notification service."
+      ]
+    },
+    "socialTerms": {
+      "title": "Keston Social",
+      "items": [
+        "What you share stays yours. You give us permission to store, process and show it only so that we can run the service.",
+        "Only share things you have the right to share, and nothing that is illegal, abusive, or invades someone’s privacy.",
+        "Server owners and admins can remove messages in their servers. We may remove anything that breaks these terms.",
+        "To report something, email us with a link to it or a description of where it is."
+      ]
+    }
   },
   "about": {
     "title": "About The Keston Group | Software that works together",

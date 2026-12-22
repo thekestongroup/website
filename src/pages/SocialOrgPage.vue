@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import Statement from '../components/Statement.vue'
 import KineticText from '../components/KineticText.vue'
 import CtaSection from '../components/CtaSection.vue'
+import WorksWith from '../components/WorksWith.vue'
 import Faq from '../components/Faq.vue'
 import ScrollCue from '../components/ScrollCue.vue'
 import Story from '../components/Story.vue'
@@ -46,6 +47,7 @@ const label = (i: number) => rt((tm('social.story') as unknown[])[i] as never)
 
   <FeatureGrid :title="t('social.features.title')" key-path="social.features.items" />
 
+  <WorksWith app="social" />
   <Faq key-path="social.faq" />
   <CtaSection />
 </template>
